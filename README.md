@@ -1,0 +1,124 @@
+# trainerlab
+
+**CPU 可跑的分布式训练教学仓。** 没有 GPU、没有多机也能跑通并验证的分布式训练核心机制，每个单元都配可复现的等价性测试与实测数字。
+
+> 定位：不是训练框架，也不是性能模拟器。每个单元只回答一个问题，并用测试证明答案是对的。
+> 为什么在 CPU 上做：分布式训练的教学难点在**语义**（谁同步了什么、切分后为什么还等价），
+> 不在算力。用 gloo + 2 个本地进程就能把语义钉死，任何人 clone 下来装好 torch 就能复现。
+
+## 三个单元（v0.1）
+
+| 单元 | 回答的问题 | 文件 | 验证方式 |
+|---|---|---|---|
+| U1 环形 AllReduce | 环上到底传了什么？每个 rank 搬多少字节？实测延迟多少？ | `trainerlab/ring_allreduce.py` | 进程内模拟 vs `mean`；真实 gloo 点对点环 vs 内置 `all_reduce` vs `all_gather`+求和，三种实现整张量对比 |
+| U2 DDP 等价性 | DDP 到底做了什么？手动同步能不能复现它？ | `trainerlab/ddp_equivalence.py` | 手动 `allreduce(SUM)/N` vs `DistributedDataParallel` vs **单进程全局 batch**（含独立优化的参数/momentum 轨迹）逐步对比 |
+| U3 张量并行 MiniGPT | 行/列切分后前向为什么还等价？梯度靠谁补齐？ | `trainerlab/tensor_parallel.py` | 2 进程切分模型 vs 单设备参考：输出、12 个权重梯度、输入梯度逐项对比，外加关通信反证 |
+
+## 快速开始
+
+```bash
+# 1) 装 CPU 版 torch（有 GPU 也可以直接用自己的 torch）
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+# 2) 装测试依赖（项目本身不需要打包安装，扁平布局直接可 import）
+pip install -r requirements.txt
+# 3) 跑全部单元
+python3 -m pytest
+```
+
+当前 **39 个用例**（U1 21 / U2 8 / U3 10），本机（16 核 CPU，torch 2.14.1）实测整套约 **60 秒**（本机实测 60.95s）。
+无需 GPU、无需网络、无需下载模型；后端是 gloo。
+
+跑基准（可选，会起 2/4 个进程、约 20 秒）：
+
+```bash
+python3 scripts/bench_allreduce.py --out benchmarks/allreduce_loopback.json
+```
+
+## 实测数字（本机 CPU + gloo loopback，仅供参考）
+
+**U2 DDP 等价性**（2 rank × 3 步，逐项最大绝对误差）：
+
+| 对照项 | 第 1 步 | 第 2 步 | 第 3 步 |
+|---|---|---|---|
+| 手动同步 vs 局部梯度归约 | 0.0 | 0.0 | 0.0 |
+| DDP vs 局部梯度归约 | 0.0 | 0.0 | 0.0 |
+| DDP vs **单进程全局 batch 梯度** | 1.49e-08 | 1.49e-08 | 2.98e-08 |
+| 参数 / 更新量 / momentum 状态（rank0） | 0.0 | 0.0 | 0.0 |
+| 全局 batch 独立模型的参数 / 状态轨迹 | 9.31e-10 | 1.49e-08 | 1.49e-08 |
+
+同时报出"局部梯度"与"同步后平均梯度"的差距（9.14e-02 / 1.81e-01 / 1.26e-01），
+用来证明各 rank 数据确实不同——否则上面的等号是退化情形下白拿的。
+
+**U3 张量并行**（2 rank，fp32）：
+
+| 场景 | 输出误差 | 输入梯度误差 | 权重梯度最坏 |
+|---|---|---|---|
+| 正常（列并行 + 行并行 + head 并行） | 2.38e-07 | 4.77e-07 | 9.54e-07 |
+| 反证：把 allreduce 换成恒等函数 | **0.5687** | **1.7498** | — |
+
+反证那一行是这套测试可信的关键：关掉通信后误差必须大 6 个数量级，否则"等价"只是没在测。
+
+**U1 环形 AllReduce**（一次实测，见 `benchmarks/allreduce_loopback.json`）：
+
+| world / 张量字节 | 显式环 | 内置 all_reduce | all_gather+求和 |
+|---|---|---|---|
+| 2 / 4 KB | 0.95 ms | 2.16 ms | 1.59 ms |
+| 2 / 256 KB | 30.07 ms | 11.32 ms | 6.42 ms |
+| 4 / 4 KB | 1.09 ms | 1.37 ms | 1.15 ms |
+| 4 / 256 KB | 66.35 ms | 29.41 ms | 15.51 ms |
+
+⚠️ **这些耗时不要当成性能排序读。** loopback 上同一配置重复跑能差 2 倍以上（实测同一个
+4-rank/256KB 用例出现过 48 ms 与 66 ms），且 gloo 的 `all_reduce` 用的算法由后端自选、本仓
+**未验证**它是不是环。测试只断言"正确 + 耗时为正常数"，不断言谁快。
+
+## 教学要点（每单元一句）
+
+**U1 环形 AllReduce**：把张量切成 N 块，scatter-reduce（N-1 步，每步各 rank 累加一个块）+
+allgather（N-1 步，每步转发已完整的块）。每个 rank 的通信量是 `2*(N-1)/N` 倍张量字节——
+**rank 数增加时通信量不增长**，这是环形算法能扩展的根本原因。仓库里同时给了进程内算法模拟、
+真实 gloo 点对点环形实现（`isend`/`irecv`，不用集合通信）、以及内置 `all_reduce` 与朴素
+`all_gather`+求和的对照基准。补零（padding）只在元素数不能被 rank 数整除时才发生，
+对应开销 `ceil(n/N)/(n/N)`。
+
+**U2 DDP 等价性**：DDP 在 backward 时对每个参数的梯度做 `allreduce(SUM)/world_size`。
+仓库用同一份初始化、各 rank 不同的数据分片，逐步对比"手动同步"与"DDP 包装"的梯度与参数；
+更关键的是再和一个**单进程吃全局 batch** 的模型对照（它自己独立做 SGD + momentum 更新），
+证明"平均各 rank 局部梯度"就是"全局 batch 的梯度"——DDP 只是把这步藏进了 autograd 钩子。
+注意各 rank 分片等大是前提；分片不等大时均值需要按样本数加权，本仓不处理。
+
+**U3 张量并行**：列并行层（切输出维）前向各算各的、反向需要对 `dX` 做一次 allreduce；
+行并行层（切输入维）前向得到部分和、需要一次 allreduce 才能变成完整输出，反向则是恒等。
+多头注意力按 head 切分（每 rank 只算自己的 head，无需通信），最后靠行并行的输出投影把各
+head 的部分和合并。**LayerNorm 是复制的，不切分**。qkv 权重按 head 交错排布，
+所以"沿输出维连续切一段"正好切出若干个完整 head。
+
+## 已知坑
+
+- **多进程脚本必须写 `if __name__ == "__main__":`**，否则 `mp.spawn` 会在子进程重新执行
+  主模块，报 `An attempt has been made to start a new process before the current process
+  has finished its bootstrapping phase`。直接用 `python3 -c` 或 heredoc 跑也会踩到。
+- 用 `FileStore`（临时目录）建组，避免 TCP 端口竞争；结果按 rank 落盘再读回，因为
+  多进程队列的取出顺序不保证等于 rank 顺序。
+- 进程组只在 `trainerlab/launch.py` 里建一次；worker 函数里再调 `init_process_group` 会崩
+  （U2 最初就是在这里挂的，现在有测试守着"worker 不自己建组"）。
+
+## Roadmap（未实现，勿当作已支持）
+
+- **B 性能建模**：给定并行策略（TP/PP/DP/EP）与硬件参数，静态估算显存、通信量、MFU，
+  对标 SimuMax / LLM-Viewer 的思路（纯解析，不跑真实训练）。
+- **C 通信库模拟**：模拟 NCCL/nvshmem/DeepEP 级别的集合通信行为（分块流水、拓扑感知、
+  带宽模型），对标 ASTRA-sim 的可插拔网络后端。
+- **D 训练容错**：checkpoint 分片与恢复（对标 torchsnapshot / nvidia-resiliency-ext 的
+  快照与故障恢复语义），在 CPU 上验证"崩溃-恢复后训练轨迹一致"。
+
+## 边界声明
+
+- 所有单元在 **CPU + gloo** 上验证；GPU/NCCL 上的行为与性能**未在本仓验证**，不要据此推断。
+- 基准耗时来自单机 loopback（共享内存/TCP 环回），**不代表真实集群互连**，且噪声很大。
+- 只覆盖 dense 全参数训练的两三种并行语义；不覆盖 fp16/bf16、序列并行、流水线并行、
+  通信与计算重叠、梯度累积、多机。
+- 仓库不是任何上游框架的分支或复刻；算法描述参考公开文献与 PyTorch 文档。
+
+## 许可
+
+MIT，见 [LICENSE](LICENSE)。

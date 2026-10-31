@@ -1,0 +1,4 @@
+# trainerlab 最小运行依赖：只需要 torch（CPU 版即可，用 gloo 通信后端）
+# 独立环境安装：pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.0
+pytest>=7.0

@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+# 日志与本地产物（bench 结果以 artifact 形式提交，日志不进库）
+*.log
+outputs/

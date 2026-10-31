@@ -1,0 +1,72 @@
+{
+  "measured_at": "2026-10-31T07:42:39-0700",
+  "host": "liuzewen-Nitro-AN515-45",
+  "python": "3.12.3",
+  "torch": "2.14.1+cu130",
+  "backend": "gloo (CPU, loopback)",
+  "torch_num_threads": 8,
+  "cpu_count": 16,
+  "note": "loopback 数字不代表真实集群互连；busbw 用理想字节数 2*(N-1)/N 计算",
+  "rows": [
+    {
+      "world_size": 2,
+      "numel": 1024,
+      "bytes": 4096,
+      "iters": 5,
+      "ring_ms": 0.9508,
+      "allreduce_ms": 2.1594,
+      "allgather_ms": 1.5943,
+      "ring_busbw_GBps_ideal": 0.0043,
+      "allreduce_busbw_GBps_ideal": 0.0019,
+      "padding_overhead": 1.0,
+      "ring_max_err": 0.0,
+      "allreduce_max_err": 0.0,
+      "allgather_max_err": 0.0
+    },
+    {
+      "world_size": 2,
+      "numel": 65536,
+      "bytes": 262144,
+      "iters": 5,
+      "ring_ms": 30.0718,
+      "allreduce_ms": 11.3176,
+      "allgather_ms": 6.4171,
+      "ring_busbw_GBps_ideal": 0.0087,
+      "allreduce_busbw_GBps_ideal": 0.0232,
+      "padding_overhead": 1.0,
+      "ring_max_err": 0.0,
+      "allreduce_max_err": 0.0,
+      "allgather_max_err": 0.0
+    },
+    {
+      "world_size": 4,
+      "numel": 1024,
+      "bytes": 4096,
+      "iters": 5,
+      "ring_ms": 1.0881,
+      "allreduce_ms": 1.3653,
+      "allgather_ms": 1.1462,
+      "ring_busbw_GBps_ideal": 0.0056,
+      "allreduce_busbw_GBps_ideal": 0.0045,
+      "padding_overhead": 1.0,
+      "ring_max_err": 4.76837158203125e-07,
+      "allreduce_max_err": 4.76837158203125e-07,
+      "allgather_max_err": 0.0
+    },
+    {
+      "world_size": 4,
+      "numel": 65536,
+      "bytes": 262144,
+      "iters": 5,
+      "ring_ms": 66.3474,
+      "allreduce_ms": 29.4079,
+      "allgather_ms": 15.5143,
+      "ring_busbw_GBps_ideal": 0.0059,
+      "allreduce_busbw_GBps_ideal": 0.0134,
+      "padding_overhead": 1.0,
+      "ring_max_err": 9.5367431640625e-07,
+      "allreduce_max_err": 9.5367431640625e-07,
+      "allgather_max_err": 0.0
+    }
+  ]
+}
