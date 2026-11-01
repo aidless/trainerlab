@@ -10,9 +10,10 @@
 
 | 单元 | 回答的问题 | 文件 | 验证方式 |
 |---|---|---|---|
-| U1 环形 AllReduce | 环上到底传了什么？每个 rank 搬多少字节？实测延迟多少？ | `trainerlab/ring_allreduce.py` | 进程内模拟 vs `mean`；真实 gloo 点对点环 vs 内置 `all_reduce` vs `all_gather`+求和，三种实现整张量对比 |
+| U1 环形 AllReduce | 环上到底传了什么？每个 rank 搬多少字节？实测延迟多少？ | `trainerlab/ring_allreduce.py` | 进程内模拟 vs `mean`；真实 gloo 点对点环 vs 内置 `all_reduce` vs `all_gather`+求和，三种实现整张量对比；`ring_traffic_stats` 另测每条消息的实际载荷字节 |
 | U2 DDP 等价性 | DDP 到底做了什么？手动同步能不能复现它？ | `trainerlab/ddp_equivalence.py` | 手动 `allreduce(SUM)/N` vs `DistributedDataParallel` vs **单进程全局 batch**（含独立优化的参数/momentum 轨迹）逐步对比 |
 | U3 张量并行 MiniGPT | 行/列切分后前向为什么还等价？梯度靠谁补齐？ | `trainerlab/tensor_parallel.py` | 2 进程切分模型 vs 单设备参考：输出、12 个权重梯度、输入梯度逐项对比，外加关通信反证 |
+| 通信语义研究（v0.2） | 默认 DDP 首轮与稳态各发几次？不等分片偏差多大？仿射模型能外推吗？ | [docs/communication-study.md](docs/communication-study.md) | profiler 事件计数、comm-hook 桶字节、逐坐标偏差公式、12 轮随机顺序配对符号检验与留出拟合，5 个变异反证 |
 
 ## 快速开始
 
@@ -25,7 +26,9 @@ pip install -r requirements.txt
 python3 -m pytest
 ```
 
-当前 **39 个用例**（U1 21 / U2 8 / U3 10），本机（16 核 CPU，torch 2.14.1）实测整套约 **60 秒**（本机实测 60.95s）。
+原有三单元加通信机制研究共 **51 个用例**。本机 CPU、torch 2.14.1+cu130、gloo，固定
+`OMP_NUM_THREADS=1 MKL_NUM_THREADS=1` 时整套约 **40–65 s**（本地多次观察，未作为证据落盘，机器负载不同差别明显）。
+分桶的具体次数依赖 PyTorch 版本；研究结果见 [通信语义研究](docs/communication-study.md)。
 无需 GPU、无需网络、无需下载模型；后端是 gloo。
 
 跑基准（可选，会起 2/4 个进程、约 20 秒）：
@@ -75,16 +78,16 @@ python3 scripts/bench_allreduce.py --out benchmarks/allreduce_loopback.json
 
 **U1 环形 AllReduce**：把张量切成 N 块，scatter-reduce（N-1 步，每步各 rank 累加一个块）+
 allgather（N-1 步，每步转发已完整的块）。每个 rank 的通信量是 `2*(N-1)/N` 倍张量字节——
-**rank 数增加时通信量不增长**，这是环形算法能扩展的根本原因。仓库里同时给了进程内算法模拟、
+随 N **有界增长**（N=2 为 1 倍，N→∞ 趋近 2 倍），这是环形算法能扩展的根本原因。仓库里同时给了进程内算法模拟、
 真实 gloo 点对点环形实现（`isend`/`irecv`，不用集合通信）、以及内置 `all_reduce` 与朴素
 `all_gather`+求和的对照基准。补零（padding）只在元素数不能被 rank 数整除时才发生，
 对应开销 `ceil(n/N)/(n/N)`。
 
-**U2 DDP 等价性**：DDP 在 backward 时对每个参数的梯度做 `allreduce(SUM)/world_size`。
+**U2 DDP 等价性**：DDP 在 backward 时对梯度做 `allreduce(SUM)/world_size`，归约单位是 **bucket** 而不是单个参数。
 仓库用同一份初始化、各 rank 不同的数据分片，逐步对比"手动同步"与"DDP 包装"的梯度与参数；
 更关键的是再和一个**单进程吃全局 batch** 的模型对照（它自己独立做 SGD + momentum 更新），
 证明"平均各 rank 局部梯度"就是"全局 batch 的梯度"——DDP 只是把这步藏进了 autograd 钩子。
-注意各 rank 分片等大是前提；分片不等大时均值需要按样本数加权，本仓不处理。
+**等大分片**时这个等号成立；分片不等大时默认均值有偏差，需按样本数加权（见研究文档第 3 节）。
 
 **U3 张量并行**：列并行层（切输出维）前向各算各的、反向需要对 `dX` 做一次 allreduce；
 行并行层（切输入维）前向得到部分和、需要一次 allreduce 才能变成完整输出，反向则是恒等。

@@ -1,0 +1,511 @@
+{
+  "schema": 1,
+  "measured_at": "2026-11-01T03:47:17.203188+00:00",
+  "torch": "2.14.1+cu130",
+  "world": 2,
+  "wall_seconds": 5.200039383023977,
+  "ranks": [
+    {
+      "rank": 0,
+      "profiler_control": {
+        "c10d::allreduce_": 5,
+        "gloo:all_reduce": 5
+      },
+      "traffic": [
+        {
+          "messages_sent": 2,
+          "messages_recv": 2,
+          "bytes_sent": 48,
+          "bytes_recv": 48,
+          "rank": 0,
+          "world_size": 2,
+          "numel": 12,
+          "dtype": "torch.float32",
+          "phase_send_counts": {
+            "101": 1,
+            "102": 1
+          },
+          "ideal_bytes": 48.0,
+          "max_err": 0.0
+        },
+        {
+          "messages_sent": 2,
+          "messages_recv": 2,
+          "bytes_sent": 40,
+          "bytes_recv": 40,
+          "rank": 0,
+          "world_size": 2,
+          "numel": 10,
+          "dtype": "torch.float32",
+          "phase_send_counts": {
+            "101": 1,
+            "102": 1
+          },
+          "ideal_bytes": 40.0,
+          "max_err": 0.0
+        },
+        {
+          "messages_sent": 2,
+          "messages_recv": 2,
+          "bytes_sent": 16,
+          "bytes_recv": 16,
+          "rank": 0,
+          "world_size": 2,
+          "numel": 1,
+          "dtype": "torch.float64",
+          "phase_send_counts": {
+            "101": 1,
+            "102": 1
+          },
+          "ideal_bytes": 8.0,
+          "max_err": 0.0
+        }
+      ],
+      "buckets": {
+        "rank": 0,
+        "param_bytes": 2109456,
+        "default": [
+          {
+            "cap_mb": 25.0,
+            "backend_calls": [
+              1,
+              1,
+              1
+            ],
+            "c10d_calls": [
+              1,
+              1,
+              1
+            ],
+            "python_calls": 0,
+            "gradient_errors": [
+              1.4901161193847656e-08,
+              1.4901161193847656e-08,
+              2.9802322387695312e-08
+            ],
+            "bucket_bytes": [
+              [],
+              [],
+              []
+            ]
+          },
+          {
+            "cap_mb": 0.05,
+            "backend_calls": [
+              1,
+              2,
+              2
+            ],
+            "c10d_calls": [
+              1,
+              2,
+              2
+            ],
+            "python_calls": 0,
+            "gradient_errors": [
+              1.4901161193847656e-08,
+              1.4901161193847656e-08,
+              2.9802322387695312e-08
+            ],
+            "bucket_bytes": [
+              [],
+              [],
+              []
+            ]
+          }
+        ],
+        "hook": [
+          {
+            "cap_mb": 25.0,
+            "backend_calls": [
+              1,
+              1,
+              1
+            ],
+            "c10d_calls": [
+              1,
+              1,
+              1
+            ],
+            "python_calls": 3,
+            "gradient_errors": [
+              1.4901161193847656e-08,
+              1.4901161193847656e-08,
+              2.9802322387695312e-08
+            ],
+            "bucket_bytes": [
+              [
+                2109456
+              ],
+              [
+                2109456
+              ],
+              [
+                2109456
+              ]
+            ]
+          },
+          {
+            "cap_mb": 0.05,
+            "backend_calls": [
+              1,
+              2,
+              2
+            ],
+            "c10d_calls": [
+              1,
+              2,
+              2
+            ],
+            "python_calls": 5,
+            "gradient_errors": [
+              1.4901161193847656e-08,
+              1.4901161193847656e-08,
+              2.9802322387695312e-08
+            ],
+            "bucket_bytes": [
+              [
+                2109456
+              ],
+              [
+                1058832,
+                1050624
+              ],
+              [
+                1058832,
+                1050624
+              ]
+            ]
+          }
+        ]
+      },
+      "uneven": {
+        "rank": 0,
+        "sizes": [
+          16,
+          8
+        ],
+        "steps": 3,
+        "default_grad_errors": [
+          0.0540328174829483,
+          0.07373921573162079,
+          0.08356460928916931
+        ],
+        "weighted_grad_errors": [
+          1.4901161193847656e-08,
+          2.9802322387695312e-08,
+          2.2351741790771484e-08
+        ],
+        "bias_prediction_errors": [
+          2.60770320892334e-08,
+          2.9802322387695312e-08,
+          2.0489096641540527e-08
+        ],
+        "default_param_errors": [
+          0.005403280258178711,
+          0.017354227602481842,
+          0.0278784092515707
+        ],
+        "weighted_param_errors": [
+          1.4901161193847656e-08,
+          1.4901161193847656e-08,
+          1.4901161193847656e-08
+        ],
+        "weighted_momentum_errors": [
+          1.4901161193847656e-08,
+          2.9802322387695312e-08,
+          2.9802322387695312e-08
+        ]
+      },
+      "equal": {
+        "rank": 0,
+        "sizes": [
+          8,
+          8
+        ],
+        "steps": 3,
+        "default_grad_errors": [
+          2.9802322387695312e-08,
+          1.4901161193847656e-08,
+          2.9802322387695312e-08
+        ],
+        "weighted_grad_errors": [
+          2.9802322387695312e-08,
+          1.862645149230957e-08,
+          2.9802322387695312e-08
+        ],
+        "bias_prediction_errors": [
+          2.9802322387695312e-08,
+          1.4901161193847656e-08,
+          2.9802322387695312e-08
+        ],
+        "default_param_errors": [
+          1.4901161193847656e-08,
+          1.4901161193847656e-08,
+          2.9802322387695312e-08
+        ],
+        "weighted_param_errors": [
+          1.4901161193847656e-08,
+          1.4901161193847656e-08,
+          2.9802322387695312e-08
+        ],
+        "weighted_momentum_errors": [
+          2.9802322387695312e-08,
+          2.9802322387695312e-08,
+          2.9802322387695312e-08
+        ]
+      }
+    },
+    {
+      "rank": 1,
+      "profiler_control": {
+        "c10d::allreduce_": 5,
+        "gloo:all_reduce": 5
+      },
+      "traffic": [
+        {
+          "messages_sent": 2,
+          "messages_recv": 2,
+          "bytes_sent": 48,
+          "bytes_recv": 48,
+          "rank": 1,
+          "world_size": 2,
+          "numel": 12,
+          "dtype": "torch.float32",
+          "phase_send_counts": {
+            "101": 1,
+            "102": 1
+          },
+          "ideal_bytes": 48.0,
+          "max_err": 0.0
+        },
+        {
+          "messages_sent": 2,
+          "messages_recv": 2,
+          "bytes_sent": 40,
+          "bytes_recv": 40,
+          "rank": 1,
+          "world_size": 2,
+          "numel": 10,
+          "dtype": "torch.float32",
+          "phase_send_counts": {
+            "101": 1,
+            "102": 1
+          },
+          "ideal_bytes": 40.0,
+          "max_err": 0.0
+        },
+        {
+          "messages_sent": 2,
+          "messages_recv": 2,
+          "bytes_sent": 16,
+          "bytes_recv": 16,
+          "rank": 1,
+          "world_size": 2,
+          "numel": 1,
+          "dtype": "torch.float64",
+          "phase_send_counts": {
+            "101": 1,
+            "102": 1
+          },
+          "ideal_bytes": 8.0,
+          "max_err": 0.0
+        }
+      ],
+      "buckets": {
+        "rank": 1,
+        "param_bytes": 2109456,
+        "default": [
+          {
+            "cap_mb": 25.0,
+            "backend_calls": [
+              1,
+              1,
+              1
+            ],
+            "c10d_calls": [
+              1,
+              1,
+              1
+            ],
+            "python_calls": 0,
+            "gradient_errors": [
+              1.4901161193847656e-08,
+              1.4901161193847656e-08,
+              2.9802322387695312e-08
+            ],
+            "bucket_bytes": [
+              [],
+              [],
+              []
+            ]
+          },
+          {
+            "cap_mb": 0.05,
+            "backend_calls": [
+              1,
+              2,
+              2
+            ],
+            "c10d_calls": [
+              1,
+              2,
+              2
+            ],
+            "python_calls": 0,
+            "gradient_errors": [
+              1.4901161193847656e-08,
+              1.4901161193847656e-08,
+              2.9802322387695312e-08
+            ],
+            "bucket_bytes": [
+              [],
+              [],
+              []
+            ]
+          }
+        ],
+        "hook": [
+          {
+            "cap_mb": 25.0,
+            "backend_calls": [
+              1,
+              1,
+              1
+            ],
+            "c10d_calls": [
+              1,
+              1,
+              1
+            ],
+            "python_calls": 3,
+            "gradient_errors": [
+              1.4901161193847656e-08,
+              1.4901161193847656e-08,
+              2.9802322387695312e-08
+            ],
+            "bucket_bytes": [
+              [
+                2109456
+              ],
+              [
+                2109456
+              ],
+              [
+                2109456
+              ]
+            ]
+          },
+          {
+            "cap_mb": 0.05,
+            "backend_calls": [
+              1,
+              2,
+              2
+            ],
+            "c10d_calls": [
+              1,
+              2,
+              2
+            ],
+            "python_calls": 5,
+            "gradient_errors": [
+              1.4901161193847656e-08,
+              1.4901161193847656e-08,
+              2.9802322387695312e-08
+            ],
+            "bucket_bytes": [
+              [
+                2109456
+              ],
+              [
+                1058832,
+                1050624
+              ],
+              [
+                1058832,
+                1050624
+              ]
+            ]
+          }
+        ]
+      },
+      "uneven": {
+        "rank": 1,
+        "sizes": [
+          16,
+          8
+        ],
+        "steps": 3,
+        "default_grad_errors": [
+          0.0540328174829483,
+          0.07373921573162079,
+          0.08356460928916931
+        ],
+        "weighted_grad_errors": [
+          1.4901161193847656e-08,
+          2.9802322387695312e-08,
+          2.2351741790771484e-08
+        ],
+        "bias_prediction_errors": [
+          2.60770320892334e-08,
+          2.9802322387695312e-08,
+          2.0489096641540527e-08
+        ],
+        "default_param_errors": [
+          0.005403280258178711,
+          0.017354227602481842,
+          0.0278784092515707
+        ],
+        "weighted_param_errors": [
+          1.4901161193847656e-08,
+          1.4901161193847656e-08,
+          1.4901161193847656e-08
+        ],
+        "weighted_momentum_errors": [
+          1.4901161193847656e-08,
+          2.9802322387695312e-08,
+          2.9802322387695312e-08
+        ]
+      },
+      "equal": {
+        "rank": 1,
+        "sizes": [
+          8,
+          8
+        ],
+        "steps": 3,
+        "default_grad_errors": [
+          2.9802322387695312e-08,
+          1.4901161193847656e-08,
+          2.9802322387695312e-08
+        ],
+        "weighted_grad_errors": [
+          2.9802322387695312e-08,
+          1.862645149230957e-08,
+          2.9802322387695312e-08
+        ],
+        "bias_prediction_errors": [
+          2.9802322387695312e-08,
+          1.4901161193847656e-08,
+          2.9802322387695312e-08
+        ],
+        "default_param_errors": [
+          1.4901161193847656e-08,
+          1.4901161193847656e-08,
+          2.9802322387695312e-08
+        ],
+        "weighted_param_errors": [
+          1.4901161193847656e-08,
+          1.4901161193847656e-08,
+          2.9802322387695312e-08
+        ],
+        "weighted_momentum_errors": [
+          2.9802322387695312e-08,
+          2.9802322387695312e-08,
+          2.9802322387695312e-08
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "source_unchanged": true,
+  "source_sha256": {
+    "trainerlab/ddp_equivalence.py": "6e47c263e60db4edd3eebcada8836747639a70560919567cd151b1ccfea63117",
+    "trainerlab/cost_model.py": "0e6e54b5702a8a4b0f0cd0da7fefb77a083519e16a59c14f77d9f80dd4cb9580",
+    "trainerlab/tensor_parallel.py": "fae5c4115069d691b2cd6fa2b843beba34336d1a9f2088c5aab18cc32d72fd16",
+    "trainerlab/ddp_study.py": "b0e2f0a8eb05f3182f9de0eed29dad70329005d6222dcea826af8511162613c6",
+    "trainerlab/__init__.py": "c695eff4db441c404b0fe9c8616effa341da25fec18b3f25c9fbb5c4e351170a",
+    "trainerlab/launch.py": "4e8dcee279b78bd686a306cc83a7142088422580ab7187f06686955100795e76",
+    "trainerlab/ring_allreduce.py": "fde4cc40420ff768faafc2f7a4bdeef506bf65b15b416a263988d6b35fc6947e",
+    "tests/test_ddp_equivalence.py": "be480d0b66fe8c3650aa9d3a485cf306eaf5a6fe7a4df8e785c584d8894e08cd",
+    "tests/test_cost_model.py": "dc3d478dec6e9ec1eeb28263d9edad578010adbb85ca23cae35282d66fa27dba",
+    "tests/test_tensor_parallel.py": "bc8f024d3262f1446fff44dd8d45da3f9bab039bd5c64b8cdcc234200ebdd7c7",
+    "tests/test_ddp_study.py": "b3af6eecee3e765a479380c569578aabf954d08814b34b856b8220cfd1361ad7",
+    "tests/test_ring_allreduce.py": "3db73316aead798bc8f9aa8c4b026ffcf37b7c5ac5a2a1141facddb6e40134b5",
+    "tests/test_ring_instrument.py": "464ca847dcf6b84be3b4754e6f718e1646a9e299fd88902c05d2ee05cecb7664",
+    "scripts/bench_allreduce.py": "30092920538bd92a017247863992819c45972fbd2bdcedcff8f0f736c1afe6cc",
+    "scripts/run_semantics_study.py": "50a7a29483a6ec3a85adc4ab09f7209bf39499a1b792de2b9946a9d8192bd7fa",
+    "scripts/check_study_mutations.py": "e5a366adab28cca1340cdd2ffff9f1fadf99d53b161ffa6e37b76231bdf9706f",
+    "scripts/measure_collectives.py": "85d8cf6f75140f557d143817bf922a227c3ccdb8caa40af54ffe8bc7a54d1c5b"
+  },
+  "cases": [
+    {
+      "name": "positive_control",
+      "mutation": null,
+      "target": [
+        "tests/test_ring_instrument.py",
+        "tests/test_ddp_study.py",
+        "tests/test_cost_model.py"
+      ],
+      "exit_code": 0,
+      "expected_red": false,
+      "matched_expected": true,
+      "output": "..........                                                               [100%]\n10 passed in <elapsed>s"
+    },
+    {
+      "name": "omit_payload",
+      "mutation": [
+        "trainerlab/ring_allreduce.py",
+        "stats['bytes_sent'] += tensor.numel() * tensor.element_size()",
+        "stats['bytes_sent'] += 0"
+      ],
+      "target": [
+        "tests/test_ring_instrument.py::test_actual_message_payload_and_padding"
+      ],
+      "exit_code": 1,
+      "expected_red": true,
+      "matched_expected": true,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________ test_actual_message_payload_and_padding ____________________\nmeasured = [[{'messages_sent': 4, 'messages_recv': 4, 'bytes_sent': 0, 'bytes_recv': 64, ...}, {'messages_sent': 4, 'messages_rec...es_sent': 0, 'bytes_recv': 64, ...}, {'messages_sent': 4, 'messages_recv': 4, 'bytes_sent': 0, 'bytes_recv': 32, ...}]]\n    def test_actual_message_payload_and_padding(measured):\n        # N=3: \u4e24\u9636\u6bb5\u54042\u6d88\u606f\u3002n=12\u621610\u90fd\u53d14\u4e2a\u5143\u7d20/\u6d88\u606f\uff1bn=1\u53d11\u5143\u7d20/\u6d88\u606f\u3002\n        for rank_rows in measured:\n            for row, want_bytes in zip(rank_rows, (64, 64, 32)):\n                assert row['messages_sent'] == row['messages_recv'] == 4\n>               assert row['bytes_sent'] == row['bytes_recv'] == want_bytes\nE               assert 0 == 64\ntests/test_ring_instrument.py:27: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ring_instrument.py::test_actual_message_payload_and_padding\n1 failed in <elapsed>s"
+    },
+    {
+      "name": "remove_weighting",
+      "mutation": [
+        "trainerlab/ddp_study.py",
+        "scale = world_size * sizes[rank] / total",
+        "scale = 1."
+      ],
+      "target": [
+        "tests/test_ddp_study.py::test_weighted_ddp_tracks_global_model"
+      ],
+      "exit_code": 1,
+      "expected_red": true,
+      "matched_expected": true,
+      "output": ".F                                                                       [100%]\n=================================== FAILURES ===================================\n________________ test_weighted_ddp_tracks_global_model[sizes1] _________________\nsizes = (16, 8)\n    @pytest.mark.parametrize('sizes', [(8, 8), (16, 8)])\n    def test_weighted_ddp_tracks_global_model(sizes):\n        assert hasattr(study, 'run_uneven_study'), 'missing weighted DDP study'\n        ranks = run_distributed(study.run_uneven_study, world_size=2, sizes=sizes)\n        for row in ranks:\n>           assert max(row['weighted_grad_errors']) < 1e-6\nE           assert 0.0809900164604187 < 1e-06\nE            +  where 0.0809900164604187 = max([0.0540328174829483, 0.07087995111942291, 0.0809900164604187])\ntests/test_ddp_study.py:38: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ddp_study.py::test_weighted_ddp_tracks_global_model[sizes1]\n1 failed, 1 passed in <elapsed>s"
+    },
+    {
+      "name": "erase_bias_sign",
+      "mutation": [
+        "trainerlab/ddp_study.py",
+        "expected_bias = sum((1. / world_size - n / total) * g",
+        "expected_bias = sum(abs(1. / world_size - n / total) * g"
+      ],
+      "target": [
+        "tests/test_ddp_study.py::test_weighted_ddp_tracks_global_model"
+      ],
+      "exit_code": 1,
+      "expected_red": true,
+      "matched_expected": true,
+      "output": ".F                                                                       [100%]\n=================================== FAILURES ===================================\n________________ test_weighted_ddp_tracks_global_model[sizes1] _________________\nsizes = (16, 8)\n    @pytest.mark.parametrize('sizes', [(8, 8), (16, 8)])\n    def test_weighted_ddp_tracks_global_model(sizes):\n        assert hasattr(study, 'run_uneven_study'), 'missing weighted DDP study'\n        ranks = run_distributed(study.run_uneven_study, world_size=2, sizes=sizes)\n        for row in ranks:\n            assert max(row['weighted_grad_errors']) < 1e-6\n            assert max(row['weighted_param_errors']) < 1e-6\n            assert max(row['weighted_momentum_errors']) < 1e-6\n>           assert max(row['bias_prediction_errors']) < 1e-6\nE           assert 0.08811035007238388 < 1e-06\nE            +  where 0.08811035007238388 = max([0.0469001866877079, 0.08811035007238388, 0.06575078517198563])\ntests/test_ddp_study.py:41: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_ddp_study.py::test_weighted_ddp_tracks_global_model[sizes1]\n1 failed, 1 passed in <elapsed>s"
+    },
+    {
+      "name": "hide_bucket_rebuild",
+      "mutation": [
+        "trainerlab/ddp_study.py",
+        "row['backend_calls'].append(events.get('gloo:all_reduce', 0))",
+        "row['backend_calls'].append(1)"
+      ],
+      "target": [
+        "tests/test_ddp_study.py::test_default_bucket_counts_change_after_first_backward"
+      ],
+      "exit_code": 1,
+      "expected_red": true,
+      "matched_expected": true,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________ test_default_bucket_counts_change_after_first_backward ____________\nbuckets = [{'rank': 0, 'param_bytes': 2109456, 'default': [{'cap_mb': 25.0, 'backend_calls': [1, 1, 1], 'c10d_calls': [1, 1, 1],...ython_calls': 3, ...}, {'cap_mb': 0.05, 'backend_calls': [1, 1, 1], 'c10d_calls': [1, 2, 2], 'python_calls': 5, ...}]}]\n    def test_default_bucket_counts_change_after_first_backward(buckets):\n        for rank in buckets:\n            large, small = rank['default']\n            assert large['backend_calls'] == [1, 1, 1]\n            assert small['backend_calls'][0] == 1\n>           assert min(small['backend_calls'][1:]) > 1\nE           assert 1 > 1\nE            +  where 1 = min([1, 1])\ntests/test_ddp_study.py:18: AssertionError\n---------------------------- Captured stderr setup -----------------------------\n=========================== short test summary info ============================\nFAILED tests/test_ddp_study.py::test_default_bucket_counts_change_after_first_backward\n1 failed in <elapsed>s"
+    },
+    {
+      "name": "clamp_negative_slope",
+      "mutation": [
+        "trainerlab/cost_model.py",
+        "intercept = my - slope * mx",
+        "slope = max(0., slope)\n    intercept = my - slope * mx"
+      ],
+      "target": [
+        "tests/test_cost_model.py::test_negative_slope_is_not_silently_clamped"
+      ],
+      "exit_code": 1,
+      "expected_red": true,
+      "matched_expected": true,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________ test_negative_slope_is_not_silently_clamped __________________\n    def test_negative_slope_is_not_silently_clamped():\n        assert hasattr(model, 'fit_affine'), 'missing cost model'\n        fit = model.fit_affine([(1, 3.), (2, 2.), (3, 1.)])\n>       assert fit['slope_s_per_byte'] == pytest.approx(-1.)\nE       assert 0.0 == -1.0 \u00b1 1.0e-06\nE         \nE         comparison failed\nE         Obtained: 0.0\nE         Expected: -1.0 \u00b1 1.0e-06\ntests/test_cost_model.py:22: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_cost_model.py::test_negative_slope_is_not_silently_clamped\n1 failed in <elapsed>s"
+    }
+  ]
+}

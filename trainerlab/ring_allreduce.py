@@ -259,3 +259,43 @@ def _all_gather_sum(x: torch.Tensor, world_size: int) -> torch.Tensor:
     parts = [torch.empty_like(x) for _ in range(world_size)]
     dist.all_gather(parts, x.clone())
     return torch.stack(parts).sum(dim=0)
+
+
+def ring_traffic_stats(rank: int, world_size: int, numel: int,
+                       dtype=torch.float32) -> dict:
+    """记录真实 p2p API 的 tensor payload；不代表包含协议开销的线上字节。
+
+    仅用于单线程实验进程：临时包装 dist.isend/irecv，仍调用原始函数，finally 恢复。
+    计数独立于通信量公式；默认不在性能计时路径启用。
+    """
+    if numel < 1:
+        raise ValueError('numel must be positive')
+    original_send, original_recv = dist.isend, dist.irecv
+    stats = dict(messages_sent=0, messages_recv=0, bytes_sent=0, bytes_recv=0)
+    phases = {}
+
+    def send(tensor, *args, **kwargs):
+        request = original_send(tensor, *args, **kwargs)
+        stats['messages_sent'] += 1
+        stats['bytes_sent'] += tensor.numel() * tensor.element_size()
+        tag = str(kwargs.get('tag', 0))
+        phases[tag] = phases.get(tag, 0) + 1
+        return request
+
+    def receive(tensor, *args, **kwargs):
+        request = original_recv(tensor, *args, **kwargs)
+        stats['messages_recv'] += 1
+        stats['bytes_recv'] += tensor.numel() * tensor.element_size()
+        return request
+
+    x = rank_input(rank, numel).to(dtype)
+    reference = sum(rank_input(r, numel).to(dtype) for r in range(world_size))
+    dist.isend, dist.irecv = send, receive
+    try:
+        total = ring_reduce_scatter_allgather(x, rank, world_size)
+    finally:
+        dist.isend, dist.irecv = original_send, original_recv
+    return dict(stats, rank=rank, world_size=world_size, numel=numel,
+                dtype=str(dtype), phase_send_counts=phases,
+                ideal_bytes=bytes_moved_per_rank(world_size, numel * x.element_size()),
+                max_err=(total - reference).abs().max().item())

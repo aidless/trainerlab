@@ -1,0 +1,6524 @@
+{
+  "schema": 1,
+  "measured_at": "2026-11-01T03:48:53.001900+00:00",
+  "torch": "2.14.1+cu130",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "cpu_count": 16,
+  "world": 2,
+  "rounds": 12,
+  "iters": 2,
+  "seed": 20261031,
+  "torch_threads": 1,
+  "wall_seconds": 3.494500733038876,
+  "timing_scope": "end-to-end Python operation incl clone/allocate/copy/reduce; excludes barrier and duration collection",
+  "scope": "CPU gloo loopback; one process-group session, exploratory correlated rounds",
+  "raw_by_rank": [
+    {
+      "rank": 0,
+      "torch_threads": 1,
+      "observations": [
+        {
+          "round": 0,
+          "order": 0,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.005337286012945697,
+            0.005410026002209634
+          ],
+          "seconds": 0.005410026002209634,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 1,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0035906904959119856,
+            0.003733166493475437
+          ],
+          "seconds": 0.003733166493475437,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 2,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0011246920039411634,
+            0.0011356570175848901
+          ],
+          "seconds": 0.0011356570175848901,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 3,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0011451210011728108,
+            0.0011403365060687065
+          ],
+          "seconds": 0.0011451210011728108,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 4,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0003565755032468587,
+            0.0003555630100890994
+          ],
+          "seconds": 0.0003565755032468587,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 5,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00044597298256121576,
+            0.0004338200087659061
+          ],
+          "seconds": 0.00044597298256121576,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 6,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.003896002483088523,
+            0.0038903454842511564
+          ],
+          "seconds": 0.003896002483088523,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 7,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0006038844876457006,
+            0.0006038844876457006
+          ],
+          "seconds": 0.0006038844876457006,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 8,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.00044415652519091964,
+            0.0004467410035431385
+          ],
+          "seconds": 0.0004467410035431385,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 9,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0019071265123784542,
+            0.0019119454955216497
+          ],
+          "seconds": 0.0019119454955216497,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 10,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0007217070087790489,
+            0.0007054684974718839
+          ],
+          "seconds": 0.0007217070087790489,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 11,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0003773185017053038,
+            0.00037801702274009585
+          ],
+          "seconds": 0.00037801702274009585,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 12,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0003814040101133287,
+            0.00038262648740783334
+          ],
+          "seconds": 0.00038262648740783334,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 13,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.000306115485727787,
+            0.00030988649814389646
+          ],
+          "seconds": 0.00030988649814389646,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 14,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0003945344942621887,
+            0.0004174424975644797
+          ],
+          "seconds": 0.0004174424975644797,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 15,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0008090785122476518,
+            0.0008899199892766774
+          ],
+          "seconds": 0.0008899199892766774,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 16,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00041286798659712076,
+            0.0003910775121767074
+          ],
+          "seconds": 0.00041286798659712076,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 17,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004904970119241625,
+            0.0004765635239891708
+          ],
+          "seconds": 0.0004904970119241625,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 0,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0005952935025561601,
+            0.0006389099871739745
+          ],
+          "seconds": 0.0006389099871739745,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 1,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0008578624983783811,
+            0.0008186119957827032
+          ],
+          "seconds": 0.0008578624983783811,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 2,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00039495350210927427,
+            0.0003907979989890009
+          ],
+          "seconds": 0.00039495350210927427,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 3,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004225060110911727,
+            0.00043092199484817684
+          ],
+          "seconds": 0.00043092199484817684,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 4,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0015289695002138615,
+            0.001509658497525379
+          ],
+          "seconds": 0.0015289695002138615,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 5,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0006618874904233962,
+            0.0006477799906861037
+          ],
+          "seconds": 0.0006618874904233962,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 6,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0003867819905281067,
+            0.000385349994758144
+          ],
+          "seconds": 0.0003867819905281067,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 7,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00034976599272340536,
+            0.00034410899388603866
+          ],
+          "seconds": 0.00034976599272340536,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 8,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0005027884908486158,
+            0.0004922774969600141
+          ],
+          "seconds": 0.0005027884908486158,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 9,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004991219902876765,
+            0.0005014965136069804
+          ],
+          "seconds": 0.0005014965136069804,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 10,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0003378580149728805,
+            0.0003407915064599365
+          ],
+          "seconds": 0.0003407915064599365,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 11,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004564145056065172,
+            0.00045700749615207314
+          ],
+          "seconds": 0.00045700749615207314,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 12,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0004688460030592978,
+            0.0004874934966210276
+          ],
+          "seconds": 0.0004874934966210276,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 13,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0009436635009478778,
+            0.0008994184900075197
+          ],
+          "seconds": 0.0009436635009478778,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 14,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.005454235506476834,
+            0.005397279979661107
+          ],
+          "seconds": 0.005454235506476834,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 15,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.003411546495044604,
+            0.0034045974898617715
+          ],
+          "seconds": 0.003411546495044604,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 16,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0006854939856566489,
+            0.0006876589905004948
+          ],
+          "seconds": 0.0006876589905004948,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 17,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00026822651852853596,
+            0.000278074003290385
+          ],
+          "seconds": 0.000278074003290385,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 0,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0028427224897313863,
+            0.002839160501025617
+          ],
+          "seconds": 0.0028427224897313863,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 1,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.004002300993306562,
+            0.003617648995714262
+          ],
+          "seconds": 0.004002300993306562,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 2,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0009433489758521318,
+            0.001001701020868495
+          ],
+          "seconds": 0.001001701020868495,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 3,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0006093319971114397,
+            0.0005907544982619584
+          ],
+          "seconds": 0.0006093319971114397,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 4,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.004088695015525445,
+            0.004165310994721949
+          ],
+          "seconds": 0.004165310994721949,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 5,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0007572915055789053,
+            0.0007441260095220059
+          ],
+          "seconds": 0.0007572915055789053,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 6,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00041601050179451704,
+            0.0004162199911661446
+          ],
+          "seconds": 0.0004162199911661446,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 7,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00036736601032316685,
+            0.0004002614878118038
+          ],
+          "seconds": 0.0004002614878118038,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 8,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0009093709813896567,
+            0.0008993835072033107
+          ],
+          "seconds": 0.0009093709813896567,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 9,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0004632235213648528,
+            0.00045864901039749384
+          ],
+          "seconds": 0.0004632235213648528,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 10,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0003508134977892041,
+            0.0003441440057940781
+          ],
+          "seconds": 0.0003508134977892041,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 11,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.006216276000486687,
+            0.006320060492726043
+          ],
+          "seconds": 0.006320060492726043,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 12,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0008189615036826581,
+            0.0008152245136443526
+          ],
+          "seconds": 0.0008189615036826581,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 13,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004190834879409522,
+            0.0004233790095895529
+          ],
+          "seconds": 0.0004233790095895529,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 14,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00043881399324163795,
+            0.00033859151881188154
+          ],
+          "seconds": 0.00043881399324163795,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 15,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.001208886009408161,
+            0.0011822415108326823
+          ],
+          "seconds": 0.001208886009408161,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 16,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004626995068974793,
+            0.00046046500210650265
+          ],
+          "seconds": 0.0004626995068974793,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 17,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0012840705167036504,
+            0.0012896929983980954
+          ],
+          "seconds": 0.0012896929983980954,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 0,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0005766109970863909,
+            0.0005244399944785982
+          ],
+          "seconds": 0.0005766109970863909,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 1,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.00205075551639311,
+            0.002061685489024967
+          ],
+          "seconds": 0.002061685489024967,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 2,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0026824014785233885,
+            0.0027165545034222305
+          ],
+          "seconds": 0.0027165545034222305,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 3,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0007433229766320437,
+            0.0007283070008270442
+          ],
+          "seconds": 0.0007433229766320437,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 4,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.005030332482419908,
+            0.00478064949857071
+          ],
+          "seconds": 0.005030332482419908,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 5,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0010168220032937825,
+            0.0010526854894123971
+          ],
+          "seconds": 0.0010526854894123971,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 6,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0003383820003364235,
+            0.00034030250390060246
+          ],
+          "seconds": 0.00034030250390060246,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 7,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.000370718480553478,
+            0.0003503600019030273
+          ],
+          "seconds": 0.000370718480553478,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 8,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.000863555003888905,
+            0.000859085499541834
+          ],
+          "seconds": 0.000863555003888905,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 9,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0005628874932881445,
+            0.0005662399926222861
+          ],
+          "seconds": 0.0005662399926222861,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 10,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00029644250753335655,
+            0.000297838996630162
+          ],
+          "seconds": 0.000297838996630162,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 11,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0008465835126116872,
+            0.0008441394893452525
+          ],
+          "seconds": 0.0008465835126116872,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 12,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00039680450572632253,
+            0.00039917899994179606
+          ],
+          "seconds": 0.00039917899994179606,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 13,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0003433059900999069,
+            0.0003433059900999069
+          ],
+          "seconds": 0.0003433059900999069,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 14,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00033052448998205364,
+            0.00031721999403089285
+          ],
+          "seconds": 0.00033052448998205364,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 15,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00031215648050419986,
+            0.00032413401640951633
+          ],
+          "seconds": 0.00032413401640951633,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 16,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0004578460066113621,
+            0.0004652840143535286
+          ],
+          "seconds": 0.0004652840143535286,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 17,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00038486148696392775,
+            0.00037703951238654554
+          ],
+          "seconds": 0.00038486148696392775,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 0,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004796014982275665,
+            0.0004908109840471298
+          ],
+          "seconds": 0.0004908109840471298,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 1,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00028477847808972,
+            0.0002817405038513243
+          ],
+          "seconds": 0.00028477847808972,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 2,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0004286525072529912,
+            0.00042103949817828834
+          ],
+          "seconds": 0.0004286525072529912,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 3,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0008437549986410886,
+            0.0008199040021281689
+          ],
+          "seconds": 0.0008437549986410886,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 4,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00042425200808793306,
+            0.0004299444844946265
+          ],
+          "seconds": 0.0004299444844946265,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 5,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0008028279989957809,
+            0.0007532055024057627
+          ],
+          "seconds": 0.0008028279989957809,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 6,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0029124245047569275,
+            0.0029456340125761926
+          ],
+          "seconds": 0.0029456340125761926,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 7,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0005995889951009303,
+            0.0005945254815742373
+          ],
+          "seconds": 0.0005995889951009303,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 8,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.005216564983129501,
+            0.0053961969970259815
+          ],
+          "seconds": 0.0053961969970259815,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 9,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0005976685206405818,
+            0.000600741506787017
+          ],
+          "seconds": 0.000600741506787017,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 10,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.00043092199484817684,
+            0.0004461825010366738
+          ],
+          "seconds": 0.0004461825010366738,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 11,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0020822189981117845,
+            0.0020912284962832928
+          ],
+          "seconds": 0.0020912284962832928,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 12,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0009683520183898509,
+            0.0009662219963502139
+          ],
+          "seconds": 0.0009683520183898509,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 13,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0004492554871831089,
+            0.00045044301077723503
+          ],
+          "seconds": 0.00045044301077723503,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 14,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0006586399977095425,
+            0.0005251035036053509
+          ],
+          "seconds": 0.0006586399977095425,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 15,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00045012851478531957,
+            0.0004401059995871037
+          ],
+          "seconds": 0.00045012851478531957,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 16,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0005472430202644318,
+            0.0005442049878183752
+          ],
+          "seconds": 0.0005472430202644318,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 17,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0003257404896430671,
+            0.0003274515038356185
+          ],
+          "seconds": 0.0003274515038356185,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 0,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0010728350025601685,
+            0.0011003524996340275
+          ],
+          "seconds": 0.0011003524996340275,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 1,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0026968239981215447,
+            0.0028224684938322753
+          ],
+          "seconds": 0.0028224684938322753,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 2,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0005534589872695506,
+            0.0005775890022050589
+          ],
+          "seconds": 0.0005775890022050589,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 3,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0008807010017335415,
+            0.0008779074996709824
+          ],
+          "seconds": 0.0008807010017335415,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 4,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0007755545084364712,
+            0.00029661651933565736
+          ],
+          "seconds": 0.0007755545084364712,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 5,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0004980745143257082,
+            0.00050495401956141
+          ],
+          "seconds": 0.00050495401956141,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 6,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00041003950173035264,
+            0.00041457900078967214
+          ],
+          "seconds": 0.00041457900078967214,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 7,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004988425062038004,
+            0.0005111000209581107
+          ],
+          "seconds": 0.0005111000209581107,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 8,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0006085984932724386,
+            0.0006052464887034148
+          ],
+          "seconds": 0.0006085984932724386,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 9,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.000298083497909829,
+            0.0003004235040862113
+          ],
+          "seconds": 0.0003004235040862113,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 10,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0015075980045367032,
+            0.0015103220066521317
+          ],
+          "seconds": 0.0015103220066521317,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 11,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0006038145220372826,
+            0.0006054905243217945
+          ],
+          "seconds": 0.0006054905243217945,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 12,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.005900382995605469,
+            0.0061213264998514205
+          ],
+          "seconds": 0.0061213264998514205,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 13,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.000888977519934997,
+            0.0008809455030132085
+          ],
+          "seconds": 0.000888977519934997,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 14,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0008173550013452768,
+            0.0006303194968495518
+          ],
+          "seconds": 0.0008173550013452768,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 15,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.000831881508929655,
+            0.0009742190013639629
+          ],
+          "seconds": 0.0009742190013639629,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 16,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0006577319873031229,
+            0.0006020334840286523
+          ],
+          "seconds": 0.0006577319873031229,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 17,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0012353209895081818,
+            0.0011600324942264706
+          ],
+          "seconds": 0.0012353209895081818,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 0,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0022636670037172735,
+            0.0022727815085090697
+          ],
+          "seconds": 0.0022727815085090697,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 1,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0005192364915274084,
+            0.00050230001215823
+          ],
+          "seconds": 0.0005192364915274084,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 2,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0003794834774453193,
+            0.0003766199806705117
+          ],
+          "seconds": 0.0003794834774453193,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 3,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0005368714919313788,
+            0.0005074330256320536
+          ],
+          "seconds": 0.0005368714919313788,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 4,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0004662614956032485,
+            0.00041395050357095897
+          ],
+          "seconds": 0.0004662614956032485,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 5,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0015716075140517205,
+            0.0017027704743668437
+          ],
+          "seconds": 0.0017027704743668437,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 6,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0029607895121444017,
+            0.00308357150061056
+          ],
+          "seconds": 0.00308357150061056,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 7,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0007510055147577077,
+            0.000762424519052729
+          ],
+          "seconds": 0.000762424519052729,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 8,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0005327510007191449,
+            0.0005275475268717855
+          ],
+          "seconds": 0.0005327510007191449,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 9,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00040804900345392525,
+            0.0004167440056335181
+          ],
+          "seconds": 0.0004167440056335181,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 10,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0011773875157814473,
+            0.0011843365209642798
+          ],
+          "seconds": 0.0011843365209642798,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 11,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0003877249837387353,
+            0.00038727099308744073
+          ],
+          "seconds": 0.0003877249837387353,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 12,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0003899600123986602,
+            0.00039331201696768403
+          ],
+          "seconds": 0.00039331201696768403,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 13,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00027793398476205766,
+            0.000272486504400149
+          ],
+          "seconds": 0.00027793398476205766,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 14,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0006360464903991669,
+            0.0006256750202737749
+          ],
+          "seconds": 0.0006360464903991669,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 15,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0017335005104541779,
+            0.0017130714841187
+          ],
+          "seconds": 0.0017335005104541779,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 16,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.000625604996457696,
+            0.0006091225077398121
+          ],
+          "seconds": 0.000625604996457696,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 17,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.004387895984109491,
+            0.0042740895005408674
+          ],
+          "seconds": 0.004387895984109491,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 0,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0004664364969357848,
+            0.0004618620150722563
+          ],
+          "seconds": 0.0004664364969357848,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 1,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0005901955009903759,
+            0.0005907194863539189
+          ],
+          "seconds": 0.0005907194863539189,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 2,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.003042538999579847,
+            0.003038244496565312
+          ],
+          "seconds": 0.003042538999579847,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 3,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0012037529959343374,
+            0.0012118545128032565
+          ],
+          "seconds": 0.0012118545128032565,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 4,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0003881090087816119,
+            0.00038178800605237484
+          ],
+          "seconds": 0.0003881090087816119,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 5,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00041471849544905126,
+            0.0004175475041847676
+          ],
+          "seconds": 0.0004175475041847676,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 6,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.004464441997697577,
+            0.004534284002147615
+          ],
+          "seconds": 0.004534284002147615,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 7,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0005777984915766865,
+            0.0005761570064350963
+          ],
+          "seconds": 0.0005777984915766865,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 8,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.00030353100737556815,
+            0.0003009469946846366
+          ],
+          "seconds": 0.00030353100737556815,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 9,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0012373115168884397,
+            0.0013115880137775093
+          ],
+          "seconds": 0.0013115880137775093,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 10,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00040424251346848905,
+            0.0004092710150871426
+          ],
+          "seconds": 0.0004092710150871426,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 11,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.001562772988108918,
+            0.0015360584948211908
+          ],
+          "seconds": 0.001562772988108918,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 12,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0009778160019777715,
+            0.0009923074976541102
+          ],
+          "seconds": 0.0009923074976541102,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 13,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004330869996920228,
+            0.000450163526693359
+          ],
+          "seconds": 0.000450163526693359,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 14,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00028589600697159767,
+            0.000292495999019593
+          ],
+          "seconds": 0.000292495999019593,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 15,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00035933448816649616,
+            0.0003610104904510081
+          ],
+          "seconds": 0.0003610104904510081,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 16,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0003829409833997488,
+            0.0003868174972012639
+          ],
+          "seconds": 0.0003868174972012639,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 17,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0002738135226536542,
+            0.0002745470264926553
+          ],
+          "seconds": 0.0002745470264926553,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 0,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0002442705153953284,
+            0.00025509597617201507
+          ],
+          "seconds": 0.00025509597617201507,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 1,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.000621205021161586,
+            0.0006216590118128806
+          ],
+          "seconds": 0.0006216590118128806,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 2,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.004299092019209638,
+            0.004195168003207073
+          ],
+          "seconds": 0.004299092019209638,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 3,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.001125285984016955,
+            0.0010926349787041545
+          ],
+          "seconds": 0.001125285984016955,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 4,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00045166449854150414,
+            0.0004442615027073771
+          ],
+          "seconds": 0.00045166449854150414,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 5,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0002668295055627823,
+            0.0002599500003270805
+          ],
+          "seconds": 0.0002668295055627823,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 6,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.000314880016958341,
+            0.000314880016958341
+          ],
+          "seconds": 0.000314880016958341,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 7,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00034163001691922545,
+            0.0003486490168143064
+          ],
+          "seconds": 0.0003486490168143064,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 8,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00035737850703299046,
+            0.00035737850703299046
+          ],
+          "seconds": 0.00035737850703299046,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 9,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.002723503508605063,
+            0.002719173498917371
+          ],
+          "seconds": 0.002723503508605063,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 10,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0006326244911178946,
+            0.0006343350105453283
+          ],
+          "seconds": 0.0006343350105453283,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 11,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0005193065153434873,
+            0.0005120080022606999
+          ],
+          "seconds": 0.0005193065153434873,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 12,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.00034211849560961127,
+            0.0003341565025039017
+          ],
+          "seconds": 0.00034211849560961127,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 13,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0003512330004014075,
+            0.00034648351720534265
+          ],
+          "seconds": 0.0003512330004014075,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 14,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0016051670245360583,
+            0.0015970999957062304
+          ],
+          "seconds": 0.0016051670245360583,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 15,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0005147315096110106,
+            0.0005101920105516911
+          ],
+          "seconds": 0.0005147315096110106,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 16,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0007298434793483466,
+            0.0008059359970502555
+          ],
+          "seconds": 0.0008059359970502555,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 17,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0003950935206376016,
+            0.0003887375060003251
+          ],
+          "seconds": 0.0003950935206376016,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 0,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0006621674983762205,
+            0.0006661830120719969
+          ],
+          "seconds": 0.0006661830120719969,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 1,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0003915665147360414,
+            0.00039582650060765445
+          ],
+          "seconds": 0.00039582650060765445,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 2,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0002994104870595038,
+            0.00030705847893841565
+          ],
+          "seconds": 0.00030705847893841565,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 3,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0004086775006726384,
+            0.00041786200017668307
+          ],
+          "seconds": 0.00041786200017668307,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 4,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0004649000184144825,
+            0.0004829539975617081
+          ],
+          "seconds": 0.0004829539975617081,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 5,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0003185470122843981,
+            0.0003121215268038213
+          ],
+          "seconds": 0.0003185470122843981,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 6,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0002660260070115328,
+            0.0002709845139179379
+          ],
+          "seconds": 0.0002709845139179379,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 7,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0003830805071629584,
+            0.00039090251084417105
+          ],
+          "seconds": 0.00039090251084417105,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 8,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0003501499886624515,
+            0.00034808999043889344
+          ],
+          "seconds": 0.0003501499886624515,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 9,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00022852150141261518,
+            0.00023571500787511468
+          ],
+          "seconds": 0.00023571500787511468,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 10,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0009348979801870883,
+            0.0008749740081839263
+          ],
+          "seconds": 0.0009348979801870883,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 11,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0025226045108865947,
+            0.002639274491230026
+          ],
+          "seconds": 0.002639274491230026,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 12,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.000630074500804767,
+            0.0006333919882308692
+          ],
+          "seconds": 0.0006333919882308692,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 13,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0044298355060163885,
+            0.004286276496713981
+          ],
+          "seconds": 0.0044298355060163885,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 14,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.000598087499383837,
+            0.0005885545106139034
+          ],
+          "seconds": 0.000598087499383837,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 15,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0016951574943959713,
+            0.00175193851464428
+          ],
+          "seconds": 0.00175193851464428,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 16,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.000573538476601243,
+            0.0005651920218952
+          ],
+          "seconds": 0.000573538476601243,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 17,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0006868559867143631,
+            0.000759526010369882
+          ],
+          "seconds": 0.000759526010369882,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 0,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00043581100180745125,
+            0.00044035050086677074
+          ],
+          "seconds": 0.00044035050086677074,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 1,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0003726739960256964,
+            0.0003726739960256964
+          ],
+          "seconds": 0.0003726739960256964,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 2,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0007260020065587014,
+            0.0007128369761630893
+          ],
+          "seconds": 0.0007260020065587014,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 3,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.005433562502730638,
+            0.004445655009476468
+          ],
+          "seconds": 0.005433562502730638,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 4,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.000769723003031686,
+            0.0007911995053291321
+          ],
+          "seconds": 0.0007911995053291321,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 5,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.00046322349226102233,
+            0.0004691949870903045
+          ],
+          "seconds": 0.0004691949870903045,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 6,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0003679249784909189,
+            0.0003820679849013686
+          ],
+          "seconds": 0.0003820679849013686,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 7,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004038935003336519,
+            0.000401099503505975
+          ],
+          "seconds": 0.0004038935003336519,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 8,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0021679494821000844,
+            0.0022120890207588673
+          ],
+          "seconds": 0.0022120890207588673,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 9,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0007075289904605597,
+            0.0006903479807078838
+          ],
+          "seconds": 0.0007075289904605597,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 10,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0003069535014219582,
+            0.0003150899719912559
+          ],
+          "seconds": 0.0003150899719912559,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 11,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0004197120142634958,
+            0.00043116649612784386
+          ],
+          "seconds": 0.00043116649612784386,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 12,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0007610979955643415,
+            0.0007567674911115319
+          ],
+          "seconds": 0.0007610979955643415,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 13,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.003804998501436785,
+            0.003730443015228957
+          ],
+          "seconds": 0.003804998501436785,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 14,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0010301964939571917,
+            0.0008323710062541068
+          ],
+          "seconds": 0.0010301964939571917,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 15,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0006737610092386603,
+            0.0005437509971670806
+          ],
+          "seconds": 0.0006737610092386603,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 16,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0005811855080537498,
+            0.0005843640246894211
+          ],
+          "seconds": 0.0005843640246894211,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 17,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00044977900688536465,
+            0.0004535855259746313
+          ],
+          "seconds": 0.0004535855259746313,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 0,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00047869348782114685,
+            0.0004784839984495193
+          ],
+          "seconds": 0.00047869348782114685,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 1,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0014762395003344864,
+            0.0014864709810353816
+          ],
+          "seconds": 0.0014864709810353816,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 2,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0003862235171254724,
+            0.00038140398100949824
+          ],
+          "seconds": 0.0003862235171254724,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 3,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00028530252166092396,
+            0.00028788650524802506
+          ],
+          "seconds": 0.00028788650524802506,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 4,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0003273470210842788,
+            0.000328255002386868
+          ],
+          "seconds": 0.000328255002386868,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 5,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0009433839877601713,
+            0.0009319995006080717
+          ],
+          "seconds": 0.0009433839877601713,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 6,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0006828049954492599,
+            0.0006715955096296966
+          ],
+          "seconds": 0.0006828049954492599,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 7,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00048721450730226934,
+            0.0004907415132038295
+          ],
+          "seconds": 0.0004907415132038295,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 8,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0035727060167118907,
+            0.0035734045086428523
+          ],
+          "seconds": 0.0035734045086428523,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 9,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0007869389955885708,
+            0.0007769515214022249
+          ],
+          "seconds": 0.0007869389955885708,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 10,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0004315850092098117,
+            0.00042561398004181683
+          ],
+          "seconds": 0.0004315850092098117,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 11,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0004588584997691214,
+            0.00046964900684542954
+          ],
+          "seconds": 0.00046964900684542954,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 12,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.005026456492487341,
+            0.004951446986524388
+          ],
+          "seconds": 0.005026456492487341,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 13,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0006190749991219491,
+            0.0005997290136292577
+          ],
+          "seconds": 0.0006190749991219491,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 14,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0004447505052667111,
+            0.0004329124931246042
+          ],
+          "seconds": 0.0004447505052667111,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 15,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0021077810088172555,
+            0.002099714009091258
+          ],
+          "seconds": 0.0021077810088172555,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 16,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0007493289886042476,
+            0.0007481419888790697
+          ],
+          "seconds": 0.0007493289886042476,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 17,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0006438334821723402,
+            0.0005621890013571829
+          ],
+          "seconds": 0.0006438334821723402,
+          "max_err": 0.0
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "torch_threads": 1,
+      "observations": [
+        {
+          "round": 0,
+          "order": 0,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.005337286012945697,
+            0.005410026002209634
+          ],
+          "seconds": 0.005410026002209634,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 1,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0035906904959119856,
+            0.003733166493475437
+          ],
+          "seconds": 0.003733166493475437,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 2,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0011246920039411634,
+            0.0011356570175848901
+          ],
+          "seconds": 0.0011356570175848901,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 3,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0011451210011728108,
+            0.0011403365060687065
+          ],
+          "seconds": 0.0011451210011728108,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 4,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0003565755032468587,
+            0.0003555630100890994
+          ],
+          "seconds": 0.0003565755032468587,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 5,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00044597298256121576,
+            0.0004338200087659061
+          ],
+          "seconds": 0.00044597298256121576,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 6,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.003896002483088523,
+            0.0038903454842511564
+          ],
+          "seconds": 0.003896002483088523,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 7,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0006038844876457006,
+            0.0006038844876457006
+          ],
+          "seconds": 0.0006038844876457006,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 8,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.00044415652519091964,
+            0.0004467410035431385
+          ],
+          "seconds": 0.0004467410035431385,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 9,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0019071265123784542,
+            0.0019119454955216497
+          ],
+          "seconds": 0.0019119454955216497,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 10,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0007217070087790489,
+            0.0007054684974718839
+          ],
+          "seconds": 0.0007217070087790489,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 11,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0003773185017053038,
+            0.00037801702274009585
+          ],
+          "seconds": 0.00037801702274009585,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 12,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0003814040101133287,
+            0.00038262648740783334
+          ],
+          "seconds": 0.00038262648740783334,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 13,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.000306115485727787,
+            0.00030988649814389646
+          ],
+          "seconds": 0.00030988649814389646,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 14,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0003945344942621887,
+            0.0004174424975644797
+          ],
+          "seconds": 0.0004174424975644797,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 15,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0008090785122476518,
+            0.0008899199892766774
+          ],
+          "seconds": 0.0008899199892766774,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 16,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00041286798659712076,
+            0.0003910775121767074
+          ],
+          "seconds": 0.00041286798659712076,
+          "max_err": 0.0
+        },
+        {
+          "round": 0,
+          "order": 17,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004904970119241625,
+            0.0004765635239891708
+          ],
+          "seconds": 0.0004904970119241625,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 0,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0005952935025561601,
+            0.0006389099871739745
+          ],
+          "seconds": 0.0006389099871739745,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 1,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0008578624983783811,
+            0.0008186119957827032
+          ],
+          "seconds": 0.0008578624983783811,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 2,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00039495350210927427,
+            0.0003907979989890009
+          ],
+          "seconds": 0.00039495350210927427,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 3,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004225060110911727,
+            0.00043092199484817684
+          ],
+          "seconds": 0.00043092199484817684,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 4,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0015289695002138615,
+            0.001509658497525379
+          ],
+          "seconds": 0.0015289695002138615,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 5,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0006618874904233962,
+            0.0006477799906861037
+          ],
+          "seconds": 0.0006618874904233962,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 6,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0003867819905281067,
+            0.000385349994758144
+          ],
+          "seconds": 0.0003867819905281067,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 7,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00034976599272340536,
+            0.00034410899388603866
+          ],
+          "seconds": 0.00034976599272340536,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 8,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0005027884908486158,
+            0.0004922774969600141
+          ],
+          "seconds": 0.0005027884908486158,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 9,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004991219902876765,
+            0.0005014965136069804
+          ],
+          "seconds": 0.0005014965136069804,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 10,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0003378580149728805,
+            0.0003407915064599365
+          ],
+          "seconds": 0.0003407915064599365,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 11,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004564145056065172,
+            0.00045700749615207314
+          ],
+          "seconds": 0.00045700749615207314,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 12,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0004688460030592978,
+            0.0004874934966210276
+          ],
+          "seconds": 0.0004874934966210276,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 13,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0009436635009478778,
+            0.0008994184900075197
+          ],
+          "seconds": 0.0009436635009478778,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 14,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.005454235506476834,
+            0.005397279979661107
+          ],
+          "seconds": 0.005454235506476834,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 15,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.003411546495044604,
+            0.0034045974898617715
+          ],
+          "seconds": 0.003411546495044604,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 16,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0006854939856566489,
+            0.0006876589905004948
+          ],
+          "seconds": 0.0006876589905004948,
+          "max_err": 0.0
+        },
+        {
+          "round": 1,
+          "order": 17,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00026822651852853596,
+            0.000278074003290385
+          ],
+          "seconds": 0.000278074003290385,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 0,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0028427224897313863,
+            0.002839160501025617
+          ],
+          "seconds": 0.0028427224897313863,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 1,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.004002300993306562,
+            0.003617648995714262
+          ],
+          "seconds": 0.004002300993306562,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 2,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0009433489758521318,
+            0.001001701020868495
+          ],
+          "seconds": 0.001001701020868495,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 3,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0006093319971114397,
+            0.0005907544982619584
+          ],
+          "seconds": 0.0006093319971114397,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 4,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.004088695015525445,
+            0.004165310994721949
+          ],
+          "seconds": 0.004165310994721949,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 5,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0007572915055789053,
+            0.0007441260095220059
+          ],
+          "seconds": 0.0007572915055789053,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 6,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00041601050179451704,
+            0.0004162199911661446
+          ],
+          "seconds": 0.0004162199911661446,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 7,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00036736601032316685,
+            0.0004002614878118038
+          ],
+          "seconds": 0.0004002614878118038,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 8,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0009093709813896567,
+            0.0008993835072033107
+          ],
+          "seconds": 0.0009093709813896567,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 9,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0004632235213648528,
+            0.00045864901039749384
+          ],
+          "seconds": 0.0004632235213648528,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 10,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0003508134977892041,
+            0.0003441440057940781
+          ],
+          "seconds": 0.0003508134977892041,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 11,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.006216276000486687,
+            0.006320060492726043
+          ],
+          "seconds": 0.006320060492726043,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 12,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0008189615036826581,
+            0.0008152245136443526
+          ],
+          "seconds": 0.0008189615036826581,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 13,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004190834879409522,
+            0.0004233790095895529
+          ],
+          "seconds": 0.0004233790095895529,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 14,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00043881399324163795,
+            0.00033859151881188154
+          ],
+          "seconds": 0.00043881399324163795,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 15,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.001208886009408161,
+            0.0011822415108326823
+          ],
+          "seconds": 0.001208886009408161,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 16,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004626995068974793,
+            0.00046046500210650265
+          ],
+          "seconds": 0.0004626995068974793,
+          "max_err": 0.0
+        },
+        {
+          "round": 2,
+          "order": 17,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0012840705167036504,
+            0.0012896929983980954
+          ],
+          "seconds": 0.0012896929983980954,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 0,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0005766109970863909,
+            0.0005244399944785982
+          ],
+          "seconds": 0.0005766109970863909,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 1,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.00205075551639311,
+            0.002061685489024967
+          ],
+          "seconds": 0.002061685489024967,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 2,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0026824014785233885,
+            0.0027165545034222305
+          ],
+          "seconds": 0.0027165545034222305,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 3,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0007433229766320437,
+            0.0007283070008270442
+          ],
+          "seconds": 0.0007433229766320437,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 4,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.005030332482419908,
+            0.00478064949857071
+          ],
+          "seconds": 0.005030332482419908,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 5,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0010168220032937825,
+            0.0010526854894123971
+          ],
+          "seconds": 0.0010526854894123971,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 6,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0003383820003364235,
+            0.00034030250390060246
+          ],
+          "seconds": 0.00034030250390060246,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 7,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.000370718480553478,
+            0.0003503600019030273
+          ],
+          "seconds": 0.000370718480553478,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 8,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.000863555003888905,
+            0.000859085499541834
+          ],
+          "seconds": 0.000863555003888905,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 9,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0005628874932881445,
+            0.0005662399926222861
+          ],
+          "seconds": 0.0005662399926222861,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 10,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00029644250753335655,
+            0.000297838996630162
+          ],
+          "seconds": 0.000297838996630162,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 11,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0008465835126116872,
+            0.0008441394893452525
+          ],
+          "seconds": 0.0008465835126116872,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 12,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00039680450572632253,
+            0.00039917899994179606
+          ],
+          "seconds": 0.00039917899994179606,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 13,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0003433059900999069,
+            0.0003433059900999069
+          ],
+          "seconds": 0.0003433059900999069,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 14,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00033052448998205364,
+            0.00031721999403089285
+          ],
+          "seconds": 0.00033052448998205364,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 15,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00031215648050419986,
+            0.00032413401640951633
+          ],
+          "seconds": 0.00032413401640951633,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 16,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0004578460066113621,
+            0.0004652840143535286
+          ],
+          "seconds": 0.0004652840143535286,
+          "max_err": 0.0
+        },
+        {
+          "round": 3,
+          "order": 17,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00038486148696392775,
+            0.00037703951238654554
+          ],
+          "seconds": 0.00038486148696392775,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 0,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004796014982275665,
+            0.0004908109840471298
+          ],
+          "seconds": 0.0004908109840471298,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 1,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00028477847808972,
+            0.0002817405038513243
+          ],
+          "seconds": 0.00028477847808972,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 2,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0004286525072529912,
+            0.00042103949817828834
+          ],
+          "seconds": 0.0004286525072529912,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 3,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0008437549986410886,
+            0.0008199040021281689
+          ],
+          "seconds": 0.0008437549986410886,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 4,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00042425200808793306,
+            0.0004299444844946265
+          ],
+          "seconds": 0.0004299444844946265,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 5,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0008028279989957809,
+            0.0007532055024057627
+          ],
+          "seconds": 0.0008028279989957809,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 6,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0029124245047569275,
+            0.0029456340125761926
+          ],
+          "seconds": 0.0029456340125761926,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 7,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0005995889951009303,
+            0.0005945254815742373
+          ],
+          "seconds": 0.0005995889951009303,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 8,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.005216564983129501,
+            0.0053961969970259815
+          ],
+          "seconds": 0.0053961969970259815,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 9,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0005976685206405818,
+            0.000600741506787017
+          ],
+          "seconds": 0.000600741506787017,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 10,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.00043092199484817684,
+            0.0004461825010366738
+          ],
+          "seconds": 0.0004461825010366738,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 11,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0020822189981117845,
+            0.0020912284962832928
+          ],
+          "seconds": 0.0020912284962832928,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 12,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0009683520183898509,
+            0.0009662219963502139
+          ],
+          "seconds": 0.0009683520183898509,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 13,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0004492554871831089,
+            0.00045044301077723503
+          ],
+          "seconds": 0.00045044301077723503,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 14,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0006586399977095425,
+            0.0005251035036053509
+          ],
+          "seconds": 0.0006586399977095425,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 15,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00045012851478531957,
+            0.0004401059995871037
+          ],
+          "seconds": 0.00045012851478531957,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 16,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0005472430202644318,
+            0.0005442049878183752
+          ],
+          "seconds": 0.0005472430202644318,
+          "max_err": 0.0
+        },
+        {
+          "round": 4,
+          "order": 17,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0003257404896430671,
+            0.0003274515038356185
+          ],
+          "seconds": 0.0003274515038356185,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 0,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0010728350025601685,
+            0.0011003524996340275
+          ],
+          "seconds": 0.0011003524996340275,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 1,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0026968239981215447,
+            0.0028224684938322753
+          ],
+          "seconds": 0.0028224684938322753,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 2,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0005534589872695506,
+            0.0005775890022050589
+          ],
+          "seconds": 0.0005775890022050589,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 3,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0008807010017335415,
+            0.0008779074996709824
+          ],
+          "seconds": 0.0008807010017335415,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 4,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0007755545084364712,
+            0.00029661651933565736
+          ],
+          "seconds": 0.0007755545084364712,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 5,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0004980745143257082,
+            0.00050495401956141
+          ],
+          "seconds": 0.00050495401956141,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 6,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00041003950173035264,
+            0.00041457900078967214
+          ],
+          "seconds": 0.00041457900078967214,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 7,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004988425062038004,
+            0.0005111000209581107
+          ],
+          "seconds": 0.0005111000209581107,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 8,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0006085984932724386,
+            0.0006052464887034148
+          ],
+          "seconds": 0.0006085984932724386,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 9,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.000298083497909829,
+            0.0003004235040862113
+          ],
+          "seconds": 0.0003004235040862113,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 10,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0015075980045367032,
+            0.0015103220066521317
+          ],
+          "seconds": 0.0015103220066521317,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 11,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0006038145220372826,
+            0.0006054905243217945
+          ],
+          "seconds": 0.0006054905243217945,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 12,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.005900382995605469,
+            0.0061213264998514205
+          ],
+          "seconds": 0.0061213264998514205,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 13,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.000888977519934997,
+            0.0008809455030132085
+          ],
+          "seconds": 0.000888977519934997,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 14,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0008173550013452768,
+            0.0006303194968495518
+          ],
+          "seconds": 0.0008173550013452768,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 15,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.000831881508929655,
+            0.0009742190013639629
+          ],
+          "seconds": 0.0009742190013639629,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 16,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0006577319873031229,
+            0.0006020334840286523
+          ],
+          "seconds": 0.0006577319873031229,
+          "max_err": 0.0
+        },
+        {
+          "round": 5,
+          "order": 17,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0012353209895081818,
+            0.0011600324942264706
+          ],
+          "seconds": 0.0012353209895081818,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 0,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0022636670037172735,
+            0.0022727815085090697
+          ],
+          "seconds": 0.0022727815085090697,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 1,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0005192364915274084,
+            0.00050230001215823
+          ],
+          "seconds": 0.0005192364915274084,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 2,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0003794834774453193,
+            0.0003766199806705117
+          ],
+          "seconds": 0.0003794834774453193,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 3,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0005368714919313788,
+            0.0005074330256320536
+          ],
+          "seconds": 0.0005368714919313788,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 4,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0004662614956032485,
+            0.00041395050357095897
+          ],
+          "seconds": 0.0004662614956032485,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 5,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0015716075140517205,
+            0.0017027704743668437
+          ],
+          "seconds": 0.0017027704743668437,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 6,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0029607895121444017,
+            0.00308357150061056
+          ],
+          "seconds": 0.00308357150061056,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 7,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0007510055147577077,
+            0.000762424519052729
+          ],
+          "seconds": 0.000762424519052729,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 8,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0005327510007191449,
+            0.0005275475268717855
+          ],
+          "seconds": 0.0005327510007191449,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 9,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00040804900345392525,
+            0.0004167440056335181
+          ],
+          "seconds": 0.0004167440056335181,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 10,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0011773875157814473,
+            0.0011843365209642798
+          ],
+          "seconds": 0.0011843365209642798,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 11,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0003877249837387353,
+            0.00038727099308744073
+          ],
+          "seconds": 0.0003877249837387353,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 12,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0003899600123986602,
+            0.00039331201696768403
+          ],
+          "seconds": 0.00039331201696768403,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 13,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00027793398476205766,
+            0.000272486504400149
+          ],
+          "seconds": 0.00027793398476205766,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 14,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0006360464903991669,
+            0.0006256750202737749
+          ],
+          "seconds": 0.0006360464903991669,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 15,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0017335005104541779,
+            0.0017130714841187
+          ],
+          "seconds": 0.0017335005104541779,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 16,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.000625604996457696,
+            0.0006091225077398121
+          ],
+          "seconds": 0.000625604996457696,
+          "max_err": 0.0
+        },
+        {
+          "round": 6,
+          "order": 17,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.004387895984109491,
+            0.0042740895005408674
+          ],
+          "seconds": 0.004387895984109491,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 0,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0004664364969357848,
+            0.0004618620150722563
+          ],
+          "seconds": 0.0004664364969357848,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 1,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0005901955009903759,
+            0.0005907194863539189
+          ],
+          "seconds": 0.0005907194863539189,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 2,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.003042538999579847,
+            0.003038244496565312
+          ],
+          "seconds": 0.003042538999579847,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 3,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0012037529959343374,
+            0.0012118545128032565
+          ],
+          "seconds": 0.0012118545128032565,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 4,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0003881090087816119,
+            0.00038178800605237484
+          ],
+          "seconds": 0.0003881090087816119,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 5,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00041471849544905126,
+            0.0004175475041847676
+          ],
+          "seconds": 0.0004175475041847676,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 6,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.004464441997697577,
+            0.004534284002147615
+          ],
+          "seconds": 0.004534284002147615,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 7,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0005777984915766865,
+            0.0005761570064350963
+          ],
+          "seconds": 0.0005777984915766865,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 8,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.00030353100737556815,
+            0.0003009469946846366
+          ],
+          "seconds": 0.00030353100737556815,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 9,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0012373115168884397,
+            0.0013115880137775093
+          ],
+          "seconds": 0.0013115880137775093,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 10,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00040424251346848905,
+            0.0004092710150871426
+          ],
+          "seconds": 0.0004092710150871426,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 11,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.001562772988108918,
+            0.0015360584948211908
+          ],
+          "seconds": 0.001562772988108918,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 12,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0009778160019777715,
+            0.0009923074976541102
+          ],
+          "seconds": 0.0009923074976541102,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 13,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004330869996920228,
+            0.000450163526693359
+          ],
+          "seconds": 0.000450163526693359,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 14,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00028589600697159767,
+            0.000292495999019593
+          ],
+          "seconds": 0.000292495999019593,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 15,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00035933448816649616,
+            0.0003610104904510081
+          ],
+          "seconds": 0.0003610104904510081,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 16,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0003829409833997488,
+            0.0003868174972012639
+          ],
+          "seconds": 0.0003868174972012639,
+          "max_err": 0.0
+        },
+        {
+          "round": 7,
+          "order": 17,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0002738135226536542,
+            0.0002745470264926553
+          ],
+          "seconds": 0.0002745470264926553,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 0,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0002442705153953284,
+            0.00025509597617201507
+          ],
+          "seconds": 0.00025509597617201507,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 1,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.000621205021161586,
+            0.0006216590118128806
+          ],
+          "seconds": 0.0006216590118128806,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 2,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.004299092019209638,
+            0.004195168003207073
+          ],
+          "seconds": 0.004299092019209638,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 3,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.001125285984016955,
+            0.0010926349787041545
+          ],
+          "seconds": 0.001125285984016955,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 4,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00045166449854150414,
+            0.0004442615027073771
+          ],
+          "seconds": 0.00045166449854150414,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 5,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0002668295055627823,
+            0.0002599500003270805
+          ],
+          "seconds": 0.0002668295055627823,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 6,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.000314880016958341,
+            0.000314880016958341
+          ],
+          "seconds": 0.000314880016958341,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 7,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00034163001691922545,
+            0.0003486490168143064
+          ],
+          "seconds": 0.0003486490168143064,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 8,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00035737850703299046,
+            0.00035737850703299046
+          ],
+          "seconds": 0.00035737850703299046,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 9,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.002723503508605063,
+            0.002719173498917371
+          ],
+          "seconds": 0.002723503508605063,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 10,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0006326244911178946,
+            0.0006343350105453283
+          ],
+          "seconds": 0.0006343350105453283,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 11,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0005193065153434873,
+            0.0005120080022606999
+          ],
+          "seconds": 0.0005193065153434873,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 12,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.00034211849560961127,
+            0.0003341565025039017
+          ],
+          "seconds": 0.00034211849560961127,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 13,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0003512330004014075,
+            0.00034648351720534265
+          ],
+          "seconds": 0.0003512330004014075,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 14,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0016051670245360583,
+            0.0015970999957062304
+          ],
+          "seconds": 0.0016051670245360583,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 15,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0005147315096110106,
+            0.0005101920105516911
+          ],
+          "seconds": 0.0005147315096110106,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 16,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0007298434793483466,
+            0.0008059359970502555
+          ],
+          "seconds": 0.0008059359970502555,
+          "max_err": 0.0
+        },
+        {
+          "round": 8,
+          "order": 17,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0003950935206376016,
+            0.0003887375060003251
+          ],
+          "seconds": 0.0003950935206376016,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 0,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0006621674983762205,
+            0.0006661830120719969
+          ],
+          "seconds": 0.0006661830120719969,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 1,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0003915665147360414,
+            0.00039582650060765445
+          ],
+          "seconds": 0.00039582650060765445,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 2,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0002994104870595038,
+            0.00030705847893841565
+          ],
+          "seconds": 0.00030705847893841565,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 3,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0004086775006726384,
+            0.00041786200017668307
+          ],
+          "seconds": 0.00041786200017668307,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 4,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0004649000184144825,
+            0.0004829539975617081
+          ],
+          "seconds": 0.0004829539975617081,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 5,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0003185470122843981,
+            0.0003121215268038213
+          ],
+          "seconds": 0.0003185470122843981,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 6,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0002660260070115328,
+            0.0002709845139179379
+          ],
+          "seconds": 0.0002709845139179379,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 7,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0003830805071629584,
+            0.00039090251084417105
+          ],
+          "seconds": 0.00039090251084417105,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 8,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0003501499886624515,
+            0.00034808999043889344
+          ],
+          "seconds": 0.0003501499886624515,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 9,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.00022852150141261518,
+            0.00023571500787511468
+          ],
+          "seconds": 0.00023571500787511468,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 10,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0009348979801870883,
+            0.0008749740081839263
+          ],
+          "seconds": 0.0009348979801870883,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 11,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0025226045108865947,
+            0.002639274491230026
+          ],
+          "seconds": 0.002639274491230026,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 12,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.000630074500804767,
+            0.0006333919882308692
+          ],
+          "seconds": 0.0006333919882308692,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 13,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0044298355060163885,
+            0.004286276496713981
+          ],
+          "seconds": 0.0044298355060163885,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 14,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.000598087499383837,
+            0.0005885545106139034
+          ],
+          "seconds": 0.000598087499383837,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 15,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0016951574943959713,
+            0.00175193851464428
+          ],
+          "seconds": 0.00175193851464428,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 16,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.000573538476601243,
+            0.0005651920218952
+          ],
+          "seconds": 0.000573538476601243,
+          "max_err": 0.0
+        },
+        {
+          "round": 9,
+          "order": 17,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0006868559867143631,
+            0.000759526010369882
+          ],
+          "seconds": 0.000759526010369882,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 0,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00043581100180745125,
+            0.00044035050086677074
+          ],
+          "seconds": 0.00044035050086677074,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 1,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0003726739960256964,
+            0.0003726739960256964
+          ],
+          "seconds": 0.0003726739960256964,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 2,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0007260020065587014,
+            0.0007128369761630893
+          ],
+          "seconds": 0.0007260020065587014,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 3,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.005433562502730638,
+            0.004445655009476468
+          ],
+          "seconds": 0.005433562502730638,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 4,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.000769723003031686,
+            0.0007911995053291321
+          ],
+          "seconds": 0.0007911995053291321,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 5,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.00046322349226102233,
+            0.0004691949870903045
+          ],
+          "seconds": 0.0004691949870903045,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 6,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0003679249784909189,
+            0.0003820679849013686
+          ],
+          "seconds": 0.0003820679849013686,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 7,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0004038935003336519,
+            0.000401099503505975
+          ],
+          "seconds": 0.0004038935003336519,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 8,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0021679494821000844,
+            0.0022120890207588673
+          ],
+          "seconds": 0.0022120890207588673,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 9,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0007075289904605597,
+            0.0006903479807078838
+          ],
+          "seconds": 0.0007075289904605597,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 10,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0003069535014219582,
+            0.0003150899719912559
+          ],
+          "seconds": 0.0003150899719912559,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 11,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0004197120142634958,
+            0.00043116649612784386
+          ],
+          "seconds": 0.00043116649612784386,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 12,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0007610979955643415,
+            0.0007567674911115319
+          ],
+          "seconds": 0.0007610979955643415,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 13,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.003804998501436785,
+            0.003730443015228957
+          ],
+          "seconds": 0.003804998501436785,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 14,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0010301964939571917,
+            0.0008323710062541068
+          ],
+          "seconds": 0.0010301964939571917,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 15,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0006737610092386603,
+            0.0005437509971670806
+          ],
+          "seconds": 0.0006737610092386603,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 16,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0005811855080537498,
+            0.0005843640246894211
+          ],
+          "seconds": 0.0005843640246894211,
+          "max_err": 0.0
+        },
+        {
+          "round": 10,
+          "order": 17,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00044977900688536465,
+            0.0004535855259746313
+          ],
+          "seconds": 0.0004535855259746313,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 0,
+          "method": "ring",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00047869348782114685,
+            0.0004784839984495193
+          ],
+          "seconds": 0.00047869348782114685,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 1,
+          "method": "gather_sum",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0014762395003344864,
+            0.0014864709810353816
+          ],
+          "seconds": 0.0014864709810353816,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 2,
+          "method": "builtin",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0003862235171254724,
+            0.00038140398100949824
+          ],
+          "seconds": 0.0003862235171254724,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 3,
+          "method": "gather_sum",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.00028530252166092396,
+            0.00028788650524802506
+          ],
+          "seconds": 0.00028788650524802506,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 4,
+          "method": "builtin",
+          "numel": 256,
+          "nbytes": 1024,
+          "rank_seconds": [
+            0.0003273470210842788,
+            0.000328255002386868
+          ],
+          "seconds": 0.000328255002386868,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 5,
+          "method": "ring",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0009433839877601713,
+            0.0009319995006080717
+          ],
+          "seconds": 0.0009433839877601713,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 6,
+          "method": "builtin",
+          "numel": 65536,
+          "nbytes": 262144,
+          "rank_seconds": [
+            0.0006828049954492599,
+            0.0006715955096296966
+          ],
+          "seconds": 0.0006828049954492599,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 7,
+          "method": "ring",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.00048721450730226934,
+            0.0004907415132038295
+          ],
+          "seconds": 0.0004907415132038295,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 8,
+          "method": "ring",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0035727060167118907,
+            0.0035734045086428523
+          ],
+          "seconds": 0.0035734045086428523,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 9,
+          "method": "gather_sum",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0007869389955885708,
+            0.0007769515214022249
+          ],
+          "seconds": 0.0007869389955885708,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 10,
+          "method": "gather_sum",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0004315850092098117,
+            0.00042561398004181683
+          ],
+          "seconds": 0.0004315850092098117,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 11,
+          "method": "builtin",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0004588584997691214,
+            0.00046964900684542954
+          ],
+          "seconds": 0.00046964900684542954,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 12,
+          "method": "gather_sum",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.005026456492487341,
+            0.004951446986524388
+          ],
+          "seconds": 0.005026456492487341,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 13,
+          "method": "gather_sum",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0006190749991219491,
+            0.0005997290136292577
+          ],
+          "seconds": 0.0006190749991219491,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 14,
+          "method": "ring",
+          "numel": 1024,
+          "nbytes": 4096,
+          "rank_seconds": [
+            0.0004447505052667111,
+            0.0004329124931246042
+          ],
+          "seconds": 0.0004447505052667111,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 15,
+          "method": "builtin",
+          "numel": 262144,
+          "nbytes": 1048576,
+          "rank_seconds": [
+            0.0021077810088172555,
+            0.002099714009091258
+          ],
+          "seconds": 0.0021077810088172555,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 16,
+          "method": "builtin",
+          "numel": 4096,
+          "nbytes": 16384,
+          "rank_seconds": [
+            0.0007493289886042476,
+            0.0007481419888790697
+          ],
+          "seconds": 0.0007493289886042476,
+          "max_err": 0.0
+        },
+        {
+          "round": 11,
+          "order": 17,
+          "method": "ring",
+          "numel": 16384,
+          "nbytes": 65536,
+          "rank_seconds": [
+            0.0006438334821723402,
+            0.0005621890013571829
+          ],
+          "seconds": 0.0006438334821723402,
+          "max_err": 0.0
+        }
+      ]
+    }
+  ],
+  "analysis": {
+    "summaries": [
+      {
+        "nbytes": 1024,
+        "method": "ring",
+        "n": 12,
+        "median_s": 0.00045492999197449535,
+        "min_s": 0.000314880016958341,
+        "max_s": 0.0012118545128032565,
+        "q25_s": 0.00040886049100663513,
+        "q75_s": 0.0006932464966666885
+      },
+      {
+        "nbytes": 1024,
+        "method": "builtin",
+        "n": 12,
+        "median_s": 0.0003909725055564195,
+        "min_s": 0.000328255002386868,
+        "max_s": 0.0012353209895081818,
+        "q25_s": 0.00035055162152275443,
+        "q75_s": 0.000452267486252822
+      },
+      {
+        "nbytes": 1024,
+        "method": "gather_sum",
+        "n": 12,
+        "median_s": 0.00029286275093909353,
+        "min_s": 0.0002668295055627823,
+        "max_s": 0.0007755545084364712,
+        "q25_s": 0.00027708724519470707,
+        "q75_s": 0.000451167237770278
+      },
+      {
+        "nbytes": 4096,
+        "method": "ring",
+        "n": 12,
+        "median_s": 0.0005198299913899973,
+        "min_s": 0.00037801702274009585,
+        "max_s": 0.0007572915055789053,
+        "q25_s": 0.00043794975499622524,
+        "q75_s": 0.0006579589899047278
+      },
+      {
+        "nbytes": 4096,
+        "method": "builtin",
+        "n": 12,
+        "median_s": 0.0004373127449071035,
+        "min_s": 0.0003185470122843981,
+        "max_s": 0.0009093709813896567,
+        "q25_s": 0.0003772753771045245,
+        "q75_s": 0.0005036093862145208
+      },
+      {
+        "nbytes": 4096,
+        "method": "gather_sum",
+        "n": 12,
+        "median_s": 0.000368029490346089,
+        "min_s": 0.00023571500787511468,
+        "max_s": 0.0005147315096110106,
+        "q25_s": 0.0003303327539470047,
+        "q75_s": 0.00043339225521776825
+      },
+      {
+        "nbytes": 16384,
+        "method": "ring",
+        "n": 12,
+        "median_s": 0.0004891175049124286,
+        "min_s": 0.0003950935206376016,
+        "max_s": 0.0022727815085090697,
+        "q25_s": 0.00046149513946147636,
+        "q75_s": 0.0006380892446031794
+      },
+      {
+        "nbytes": 16384,
+        "method": "builtin",
+        "n": 12,
+        "median_s": 0.00041372349369339645,
+        "min_s": 0.00030705847893841565,
+        "max_s": 0.0007493289886042476,
+        "q25_s": 0.00037889873783569783,
+        "q75_s": 0.0004925221437588334
+      },
+      {
+        "nbytes": 16384,
+        "method": "gather_sum",
+        "n": 12,
+        "median_s": 0.00043998376349918544,
+        "min_s": 0.00025509597617201507,
+        "max_s": 0.0006618874904233962,
+        "q25_s": 0.000313789103529416,
+        "q75_s": 0.00060532487987075
+      },
+      {
+        "nbytes": 65536,
+        "method": "ring",
+        "n": 12,
+        "median_s": 0.000515203268150799,
+        "min_s": 0.00039582650060765445,
+        "max_s": 0.004002300993306562,
+        "q25_s": 0.0004907324910163879,
+        "q75_s": 0.0005992313890601508
+      },
+      {
+        "nbytes": 65536,
+        "method": "builtin",
+        "n": 12,
+        "median_s": 0.0004631012416211888,
+        "min_s": 0.0003501499886624515,
+        "max_s": 0.000888977519934997,
+        "q25_s": 0.00041456150938756764,
+        "q75_s": 0.000627787499979604
+      },
+      {
+        "nbytes": 65536,
+        "method": "gather_sum",
+        "n": 12,
+        "median_s": 0.00041740774759091437,
+        "min_s": 0.00030353100737556815,
+        "max_s": 0.0008173550013452768,
+        "q25_s": 0.000383473357942421,
+        "q75_s": 0.0005274513823678717
+      },
+      {
+        "nbytes": 262144,
+        "method": "ring",
+        "n": 12,
+        "median_s": 0.0008853104955051094,
+        "min_s": 0.0007260020065587014,
+        "max_s": 0.001208886009408161,
+        "q25_s": 0.0008343002482433803,
+        "q75_s": 0.0009558245001244359
+      },
+      {
+        "nbytes": 262144,
+        "method": "builtin",
+        "n": 12,
+        "median_s": 0.0006525464996229857,
+        "min_s": 0.0005662399926222861,
+        "max_s": 0.003733166493475437,
+        "q25_s": 0.0006183938821777701,
+        "q75_s": 0.0008129115012707189
+      },
+      {
+        "nbytes": 262144,
+        "method": "gather_sum",
+        "n": 12,
+        "median_s": 0.0011128192418254912,
+        "min_s": 0.0008028279989957809,
+        "max_s": 0.0017027704743668437,
+        "q25_s": 0.0009156391097349115,
+        "q75_s": 0.0012951667522429489
+      },
+      {
+        "nbytes": 1048576,
+        "method": "ring",
+        "n": 12,
+        "median_s": 0.0030630552500952035,
+        "min_s": 0.002639274491230026,
+        "max_s": 0.004165310994721949,
+        "q25_s": 0.002797727247525472,
+        "q75_s": 0.0036313030068413354
+      },
+      {
+        "nbytes": 1048576,
+        "method": "builtin",
+        "n": 12,
+        "median_s": 0.001831942005082965,
+        "min_s": 0.0015103220066521317,
+        "max_s": 0.0028427224897313863,
+        "q25_s": 0.0015945685154292732,
+        "q75_s": 0.0020953666244167835
+      },
+      {
+        "nbytes": 1048576,
+        "method": "gather_sum",
+        "n": 12,
+        "median_s": 0.005213264739722945,
+        "min_s": 0.004299092019209638,
+        "max_s": 0.006320060492726043,
+        "q25_s": 0.004508171878114808,
+        "q75_s": 0.005438730753667187
+      }
+    ],
+    "paired_comparisons": [
+      {
+        "nbytes": 1024,
+        "a": "ring",
+        "b": "builtin",
+        "pairs": 12,
+        "nonzero_pairs": 12,
+        "positive": 8,
+        "median_difference_s": 4.7754248953424394e-05,
+        "two_sided_p": 0.3876953125,
+        "differences_s": [
+          -3.481601015664637e-05,
+          3.701599780470133e-05,
+          6.540649337694049e-05,
+          0.0007221609994303435,
+          0.0001696445106063038,
+          -0.0002611019881442189,
+          1.3514509191736579e-05,
+          0.0008025834977161139,
+          -3.635298344306648e-05,
+          -0.00015567647642455995,
+          5.849250010214746e-05,
+          0.00015043848543427885
+        ],
+        "holm_p": 1.0
+      },
+      {
+        "nbytes": 1024,
+        "a": "gather_sum",
+        "b": "builtin",
+        "pairs": 12,
+        "nonzero_pairs": 12,
+        "positive": 3,
+        "median_difference_s": -7.804774213582277e-05,
+        "two_sided_p": 0.14599609375,
+        "differences_s": [
+          0.00018644199008122087,
+          -7.169198943302035e-05,
+          4.94479900225997e-05,
+          -3.268549335189164e-05,
+          -0.00010249298065900803,
+          -0.0004597664810717106,
+          -0.0002413025067653507,
+          -0.0001347239885944873,
+          -8.440349483862519e-05,
+          -0.00030255396268330514,
+          0.00030108701321296394,
+          -4.036849713884294e-05
+        ],
+        "holm_p": 1.0
+      },
+      {
+        "nbytes": 4096,
+        "a": "ring",
+        "b": "builtin",
+        "pairs": 12,
+        "nonzero_pairs": 12,
+        "positive": 8,
+        "median_difference_s": 6.142572965472937e-05,
+        "two_sided_p": 0.3876953125,
+        "differences_s": [
+          -6.79559598211199e-05,
+          0.0001078349887393415,
+          -0.00015207947581075132,
+          7.504498353227973e-05,
+          0.0002299874904565513,
+          5.224146298132837e-05,
+          7.060999632813036e-05,
+          3.07300069835037e-05,
+          0.00010301548172719777,
+          0.0002795404870994389,
+          -8.367051486857235e-05,
+          -2.4898501578718424e-05
+        ],
+        "holm_p": 1.0
+      },
+      {
+        "nbytes": 4096,
+        "a": "gather_sum",
+        "b": "builtin",
+        "pairs": 12,
+        "nonzero_pairs": 12,
+        "positive": 3,
+        "median_difference_s": -8.480501128360629e-05,
+        "two_sided_p": 0.14599609375,
+        "differences_s": [
+          -8.939747931435704e-05,
+          -5.416199564933777e-05,
+          -0.0004705569881480187,
+          1.6168487491086125e-05,
+          -0.0001438740291632712,
+          -0.0003050670202355832,
+          -8.677801815792918e-05,
+          7.961899973452091e-05,
+          0.00016608249279670417,
+          -8.28320044092834e-05,
+          -0.00040913152042776346,
+          -3.806399763561785e-05
+        ],
+        "holm_p": 1.0
+      },
+      {
+        "nbytes": 16384,
+        "a": "ring",
+        "b": "builtin",
+        "pairs": 12,
+        "nonzero_pairs": 12,
+        "positive": 8,
+        "median_difference_s": 8.539877308066934e-05,
+        "two_sided_p": 0.3876953125,
+        "differences_s": [
+          0.00073225301457569,
+          -0.00020016549387946725,
+          0.00020962950657121837,
+          8.042252738960087e-05,
+          -3.144959919154644e-07,
+          9.037501877173781e-05,
+          0.0018794694915413857,
+          0.00021678800112567842,
+          3.771501360461116e-05,
+          0.00017589551862329245,
+          -1.3235025107860565e-05,
+          -0.00025858747540041804
+        ],
+        "holm_p": 1.0
+      },
+      {
+        "nbytes": 16384,
+        "a": "gather_sum",
+        "b": "builtin",
+        "pairs": 12,
+        "nonzero_pairs": 12,
+        "positive": 4,
+        "median_difference_s": -5.503499414771795e-05,
+        "two_sided_p": 0.3876953125,
+        "differences_s": [
+          -0.0001029814884532243,
+          -2.5771500077098608e-05,
+          -0.00014610847574658692,
+          -4.1555496864020824e-05,
+          0.00015029849600978196,
+          0.0001630100014153868,
+          2.343198866583407e-05,
+          -6.851449143141508e-05,
+          -0.00010228253086097538,
+          0.00032633350929245353,
+          -0.00013849555398337543,
+          -0.0001302539894822985
+        ],
+        "holm_p": 1.0
+      },
+      {
+        "nbytes": 65536,
+        "a": "ring",
+        "b": "builtin",
+        "pairs": 12,
+        "nonzero_pairs": 12,
+        "positive": 8,
+        "median_difference_s": 4.508276470005512e-05,
+        "two_sided_p": 0.3876953125,
+        "differences_s": [
+          4.3756008381024e-05,
+          4.44890174549073e-05,
+          0.0035789219837170094,
+          -0.00016671197954565287,
+          -5.6432036217302084e-05,
+          -0.00037787749897688627,
+          0.00013681952259503305,
+          6.20545179117471e-05,
+          -0.000115028495201841,
+          4.567651194520295e-05,
+          0.00011516903759911656,
+          0.00025760996504686773
+        ],
+        "holm_p": 1.0
+      },
+      {
+        "nbytes": 65536,
+        "a": "gather_sum",
+        "b": "builtin",
+        "pairs": 12,
+        "nonzero_pairs": 12,
+        "positive": 4,
+        "median_difference_s": -6.846200267318636e-05,
+        "two_sided_p": 0.3876953125,
+        "differences_s": [
+          0.0002749660052359104,
+          -2.6085501303896308e-05,
+          3.9320497307926416e-05,
+          -0.0003726044960785657,
+          -0.00010106051922775805,
+          -7.162251858972013e-05,
+          -0.00023788001271896064,
+          -8.457800140604377e-05,
+          -0.000292216514935717,
+          4.075252218171954e-05,
+          -6.53014867566526e-05,
+          0.0004007154784630984
+        ],
+        "holm_p": 1.0
+      },
+      {
+        "nbytes": 262144,
+        "a": "ring",
+        "b": "builtin",
+        "pairs": 12,
+        "nonzero_pairs": 12,
+        "positive": 9,
+        "median_difference_s": 0.00023388199042528868,
+        "two_sided_p": 0.14599609375,
+        "differences_s": [
+          -0.00284324650419876,
+          0.00030475351377390325,
+          0.00020718498853966594,
+          0.00029731501126661897,
+          -0.00012459701974876225,
+          0.00027210250846110284,
+          0.0005482900305651128,
+          0.0004015880113001913,
+          0.0001842769852373749,
+          9.334299829788506e-05,
+          -3.509598900564015e-05,
+          0.0002605789923109114
+        ],
+        "holm_p": 1.0
+      },
+      {
+        "nbytes": 262144,
+        "a": "gather_sum",
+        "b": "builtin",
+        "pairs": 12,
+        "nonzero_pairs": 12,
+        "positive": 10,
+        "median_difference_s": 0.0002841677487595007,
+        "two_sided_p": 0.03857421875,
+        "differences_s": [
+          -0.002597509475890547,
+          0.00021895251120440662,
+          0.00028799197752960026,
+          0.0002803435199894011,
+          -0.0001655240193940699,
+          0.0004917540063615888,
+          0.0010667239839676768,
+          0.0007208685274235904,
+          0.0005036269722040743,
+          0.0002687149681150913,
+          0.00026909849839285016,
+          0.0008036659855861217
+        ],
+        "holm_p": 0.3857421875
+      },
+      {
+        "nbytes": 1048576,
+        "a": "ring",
+        "b": "builtin",
+        "pairs": 12,
+        "nonzero_pairs": 12,
+        "positive": 12,
+        "median_difference_s": 0.0013363297475734726,
+        "two_sided_p": 0.00048828125,
+        "differences_s": [
+          0.0019840569875668734,
+          0.0018825769948307425,
+          0.0013225885049905628,
+          0.0006548690143972635,
+          0.0008544055162928998,
+          0.0013121464871801436,
+          0.0013500709901563823,
+          0.0014797660114709288,
+          0.0011183364840690047,
+          0.0008873359765857458,
+          0.0015929094806779176,
+          0.0014656234998255968
+        ],
+        "holm_p": 0.005859375
+      },
+      {
+        "nbytes": 1048576,
+        "a": "gather_sum",
+        "b": "builtin",
+        "pairs": 12,
+        "nonzero_pairs": 12,
+        "positive": 12,
+        "median_difference_s": 0.0030964922480052337,
+        "two_sided_p": 0.00048828125,
+        "differences_s": [
+          0.003498080506687984,
+          0.003925266006262973,
+          0.0034773380029946566,
+          0.002968646993394941,
+          0.0033049685007426888,
+          0.004611004493199289,
+          0.0026543954736553133,
+          0.002971511014038697,
+          0.00269392499467358,
+          0.0026778969913721085,
+          0.0032214734819717705,
+          0.0029186754836700857
+        ],
+        "holm_p": 0.005859375
+      }
+    ],
+    "fits": [
+      {
+        "method": "ring",
+        "split": "interpolation",
+        "train": [
+          [
+            1024,
+            0.00045492999197449535
+          ],
+          [
+            16384,
+            0.0004891175049124286
+          ],
+          [
+            65536,
+            0.000515203268150799
+          ],
+          [
+            1048576,
+            0.0030630552500952035
+          ]
+        ],
+        "test": [
+          [
+            4096,
+            0.0005198299913899973
+          ],
+          [
+            262144,
+            0.0008853104955051094
+          ]
+        ],
+        "coefficients": {
+          "intercept_s": 0.0004180215887795042,
+          "slope_s_per_byte": 2.518929987993946e-09,
+          "physical_valid": true,
+          "training_min_bytes": 1024,
+          "training_max_bytes": 1048576
+        },
+        "training_error": {
+          "n": 4,
+          "rmse_s": 4.090335950821575e-05,
+          "mape": 0.06736290752143446,
+          "r2": 0.9986564606006584,
+          "test_variance_s2": 1.2452815450579665e-06,
+          "test_range_s": 0.002608125258120708,
+          "residuals_s": [
+            3.432901888728539e-05,
+            2.982576720963158e-05,
+            -6.78989163218765e-05,
+            3.7441302249596915e-06
+          ]
+        },
+        "holdout_error": {
+          "n": 2,
+          "rmse_s": 0.000151050490437369,
+          "mape": 0.1970209690102918,
+          "r2": 0.31675597858084836,
+          "test_variance_s2": 3.339399972205912e-08,
+          "test_range_s": 0.0003654805041151121,
+          "residuals_s": [
+            9.14908653796699e-05,
+            -0.0001930334760470798
+          ]
+        }
+      },
+      {
+        "method": "ring",
+        "split": "large_size_extrapolation",
+        "train": [
+          [
+            1024,
+            0.00045492999197449535
+          ],
+          [
+            4096,
+            0.0005198299913899973
+          ],
+          [
+            16384,
+            0.0004891175049124286
+          ],
+          [
+            65536,
+            0.000515203268150799
+          ]
+        ],
+        "test": [
+          [
+            262144,
+            0.0008853104955051094
+          ],
+          [
+            1048576,
+            0.0030630552500952035
+          ]
+        ],
+        "coefficients": {
+          "intercept_s": 0.00048417588459867615,
+          "slope_s_per_byte": 4.868706115925512e-10,
+          "physical_valid": true,
+          "training_min_bytes": 1024,
+          "training_max_bytes": 65536
+        },
+        "training_error": {
+          "n": 4,
+          "rmse_s": 2.2515037113010233e-05,
+          "mape": 0.034512045709101366,
+          "r2": 0.23904804152727044,
+          "test_variance_s2": 6.661746389583608e-10,
+          "test_range_s": 6.489999941550195e-05,
+          "residuals_s": [
+            -2.974444813045159e-05,
+            3.365988476623804e-05,
+            -3.0352677865799933e-06,
+            -8.801688492066214e-07
+          ]
+        },
+        "holdout_error": {
+          "n": 2,
+          "rmse_s": 0.001475281609398017,
+          "mape": 0.4920980403802287,
+          "r2": -0.8356754333599055,
+          "test_variance_s2": 1.1856430540361673e-06,
+          "test_range_s": 0.002177744754590094,
+          "residuals_s": [
+            0.00027350440130111554,
+            0.0020683585270752564
+          ]
+        }
+      },
+      {
+        "method": "builtin",
+        "split": "interpolation",
+        "train": [
+          [
+            1024,
+            0.0003909725055564195
+          ],
+          [
+            16384,
+            0.00041372349369339645
+          ],
+          [
+            65536,
+            0.0004631012416211888
+          ],
+          [
+            1048576,
+            0.001831942005082965
+          ]
+        ],
+        "test": [
+          [
+            4096,
+            0.0004373127449071035
+          ],
+          [
+            262144,
+            0.0006525464996229857
+          ]
+        ],
+        "coefficients": {
+          "intercept_s": 0.0003846700147614719,
+          "slope_s_per_byte": 1.3796125449908812e-09,
+          "physical_valid": true,
+          "training_min_bytes": 1024,
+          "training_max_bytes": 1048576
+        },
+        "training_error": {
+          "n": 4,
+          "rmse_s": 7.237382489157731e-06,
+          "mape": 0.013580866022731963,
+          "r2": 0.9998596099490383,
+          "test_variance_s2": 3.7310126277164844e-07,
+          "test_range_s": 0.0014409694995265454,
+          "residuals_s": [
+            4.889767548876887e-06,
+            6.449906994793946e-06,
+            -1.1983060888805523e-05,
+            6.433863451347447e-07
+          ]
+        },
+        "holdout_error": {
+          "n": 2,
+          "rmse_s": 7.417225256141401e-05,
+          "mape": 0.1255854115222262,
+          "r2": 0.5249687678998481,
+          "test_variance_s2": 1.158139229227414e-08,
+          "test_range_s": 0.00021523375471588224,
+          "residuals_s": [
+            4.6991837161348895e-05,
+            -9.378066613257576e-05
+          ]
+        }
+      },
+      {
+        "method": "builtin",
+        "split": "large_size_extrapolation",
+        "train": [
+          [
+            1024,
+            0.0003909725055564195
+          ],
+          [
+            4096,
+            0.0004373127449071035
+          ],
+          [
+            16384,
+            0.00041372349369339645
+          ],
+          [
+            65536,
+            0.0004631012416211888
+          ]
+        ],
+        "test": [
+          [
+            262144,
+            0.0006525464996229857
+          ],
+          [
+            1048576,
+            0.001831942005082965
+          ]
+        ],
+        "coefficients": {
+          "intercept_s": 0.0004083281461107753,
+          "slope_s_per_byte": 8.248782322496208e-10,
+          "physical_valid": true,
+          "training_min_bytes": 1024,
+          "training_max_bytes": 65536
+        },
+        "training_error": {
+          "n": 4,
+          "rmse_s": 1.6227666913356448e-05,
+          "mape": 0.03156776436156618,
+          "r2": 0.6344836786806043,
+          "test_variance_s2": 7.204525710378172e-10,
+          "test_range_s": 7.212873606476933e-05,
+          "residuals_s": [
+            -1.8200315864179385e-05,
+            2.560589755703374e-05,
+            -8.11945737455664e-06,
+            7.138756817023939e-07
+          ]
+        },
+        "holdout_error": {
+          "n": 2,
+          "rmse_s": 0.0003955319483057174,
+          "mape": 0.1739194799866643,
+          "r2": 0.5501122254906979,
+          "test_variance_s2": 3.4774343957479994e-07,
+          "test_range_s": 0.0011793955054599792,
+          "residuals_s": [
+            2.7981474197365892e-05,
+            0.0005586663417128112
+          ]
+        }
+      },
+      {
+        "method": "gather_sum",
+        "split": "interpolation",
+        "train": [
+          [
+            1024,
+            0.00029286275093909353
+          ],
+          [
+            16384,
+            0.00043998376349918544
+          ],
+          [
+            65536,
+            0.00041740774759091437
+          ],
+          [
+            1048576,
+            0.005213264739722945
+          ]
+        ],
+        "test": [
+          [
+            4096,
+            0.000368029490346089
+          ],
+          [
+            262144,
+            0.0011128192418254912
+          ]
+        ],
+        "coefficients": {
+          "intercept_s": 0.0002553920744458346,
+          "slope_s_per_byte": 4.721039578592336e-09,
+          "physical_valid": true,
+          "training_min_bytes": 1024,
+          "training_max_bytes": 1048576
+        },
+        "training_error": {
+          "n": 4,
+          "rmse_s": 9.266051963665173e-05,
+          "mape": 0.17742732348904386,
+          "r2": 0.9980384022352399,
+          "test_variance_s2": 4.377029813950713e-06,
+          "test_range_s": 0.004920401988783851,
+          "residuals_s": [
+            3.2636331964780376e-05,
+            0.000107242176597694,
+            -0.0001473823766775476,
+            7.5038681150736e-06
+          ]
+        },
+        "holdout_error": {
+          "n": 2,
+          "rmse_s": 0.0002767944621363586,
+          "mape": 0.29756787041264926,
+          "r2": 0.4475316524869054,
+          "test_variance_s2": 1.3867794347718742e-07,
+          "test_range_s": 0.0007447897514794022,
+          "residuals_s": [
+            9.330003778634018e-05,
+            -0.00038016503191085267
+          ]
+        }
+      },
+      {
+        "method": "gather_sum",
+        "split": "large_size_extrapolation",
+        "train": [
+          [
+            1024,
+            0.00029286275093909353
+          ],
+          [
+            4096,
+            0.000368029490346089
+          ],
+          [
+            16384,
+            0.00043998376349918544
+          ],
+          [
+            65536,
+            0.00041740774759091437
+          ]
+        ],
+        "test": [
+          [
+            262144,
+            0.0011128192418254912
+          ],
+          [
+            1048576,
+            0.005213264739722945
+          ]
+        ],
+        "coefficients": {
+          "intercept_s": 0.00035257850827496333,
+          "slope_s_per_byte": 1.240460929175426e-09,
+          "physical_valid": true,
+          "training_min_bytes": 1024,
+          "training_max_bytes": 65536
+        },
+        "training_error": {
+          "n": 4,
+          "rmse_s": 4.636237328748469e-05,
+          "mape": 0.10708226716875147,
+          "r2": 0.3247482116452649,
+          "test_variance_s2": 3.183212090537814e-09,
+          "test_range_s": 0.0001471210125600919,
+          "residuals_s": [
+            -6.0985989327345415e-05,
+            1.037005410522312e-05,
+            6.70815433606119e-05,
+            -1.6465608138489666e-05
+          ]
+        },
+        "holdout_error": {
+          "n": 2,
+          "rmse_s": 0.0025360062420754937,
+          "mape": 0.5369108071314023,
+          "r2": -0.5300250462584397,
+          "test_variance_s2": 4.203413320306874e-06,
+          "test_range_s": 0.004100445497897454,
+          "residuals_s": [
+            0.00043506134373276495,
+            0.00355996867217693
+          ]
+        }
+      }
+    ]
+  }
+}
