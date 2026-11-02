@@ -15,8 +15,9 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 NEW_TESTS = ['tests/test_perf_model.py', 'tests/test_zero_sharding.py',
-             'tests/test_pipeline_schedule.py', 'tests/test_ring_instrument.py',
-             'tests/test_ddp_study.py', 'tests/test_cost_model.py']
+             'tests/test_pipeline_schedule.py', 'tests/test_checkpoint.py',
+             'tests/test_ring_instrument.py', 'tests/test_ddp_study.py',
+             'tests/test_cost_model.py']
 
 CASES = [
     ('drop_attention_term', 'trainerlab/perf_model.py',
@@ -43,6 +44,14 @@ CASES = [
      "own = finish.get(('F', stage, micro))       # W：只依赖本 stage 前向",
      "own = finish.get(('B', stage, micro))       # 变异：W 假装依赖本 stage 的输入梯度",
      'tests/test_pipeline_schedule.py::test_zero_bubble_pulls_weight_grad_ahead_of_input_grad'),
+    ('skip_checksum', 'trainerlab/checkpoint.py',
+     "    if digest != manifest['sha256']:",
+     "    if False:  # 变异：跳过完整性校验",
+     'tests/test_checkpoint.py::test_manifest_hash_detects_corruption'),
+    ('assume_divisible_shards', 'trainerlab/checkpoint.py',
+     'return [base + (1 if r < rem else 0) for r in range(world_size)]',
+     'return [base for _ in range(world_size)]',
+     'tests/test_checkpoint.py::test_round_trip_is_exact_even_when_numel_is_not_divisible'),
 ]
 
 
@@ -72,11 +81,15 @@ def run_case(name, mutation, target):
         output = '\n'.join(line for line in output.splitlines()
                            if line.strip() and not noise.match(line.strip()))
         expected_red = bool(mutation)
-        observed = (proc.returncode == 1 and 'AssertionError' in output
-                    and target[0].split('::')[0] in output)
+        # 真红证据：pytest 汇总行点名了**这个**测试节点（不是同文件别的用例、也不是收集错误）
+        observed = proc.returncode == 1 and f'FAILED {target[0]}' in output
+        red_kind = ('assertion' if 'AssertionError' in output
+                    else 'did_not_raise' if 'DID NOT RAISE' in output
+                    else 'exception' if 'E   ' in output else 'unknown')
         passed = observed if expected_red else proc.returncode == 0
         return dict(name=name, mutation=mutation, target=target, exit_code=proc.returncode,
-                    expected_red=expected_red, matched_expected=passed, output=output)
+                    expected_red=expected_red, matched_expected=passed, red_kind=red_kind,
+                    output=output)
 
 
 if __name__ == '__main__':

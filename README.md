@@ -17,8 +17,9 @@
 | U4 性能建模 | 一 step 要多少 FLOPs、多少显存、多久？ | `trainerlab/perf_model.py` | 参数量与前向 FLOPs 对真实 torch 模型和 `FlopCounterMode` **逐值相等**（19,584 / 1,179,648） |
 | U5 ZeRO 分片账本 | stage 1/2/3 省多少显存、多搬多少字节？还是同一个数学吗？ | `trainerlab/zero_sharding.py` | 三级分片的更新结果与单进程 Adam 逐元素相等；字节计数与推导式相等 |
 | U6 流水线调度 | 气泡到底有多少？换调度能拿回多少？ | `trainerlab/pipeline_schedule.py` | 调度轨迹 vs 解析式 `(P-1)/(M+P-1)`，12 组配置差 ≤5.6e-17；GPipe P=2,M=2 另有手推锚点 |
+| U7 容错恢复 | 分片存档多写字节吗？坏了怎么办？恢复后轨迹还一致吗？ | `trainerlab/checkpoint.py` | `numel` 不整除也逐元素往返相等；改一个字节必须拒绝加载；从全局步号续跑与未中断基线 `atol=0` 相等 |
 
-U4–U6 的数字与限制见 [性能账本](docs/performance-model.md)；候选演进方向（含已核对文献）见 [v0.3 路线](docs/roadmap-v0.3.md)。
+U4–U6 的数字与限制见 [性能账本](docs/performance-model.md)；U7 的容错语义见 [容错账本](docs/fault-tolerance.md)；候选演进方向（含已核对文献）见 [v0.3 路线](docs/roadmap-v0.3.md)。
 
 ## 快速开始
 
@@ -31,8 +32,8 @@ pip install -r requirements.txt
 python3 -m pytest
 ```
 
-六个单元共 **88 个用例**。本机 CPU、torch 2.14.1+cu130、gloo，固定
-`OMP_NUM_THREADS=1 MKL_NUM_THREADS=1` 时整套约 **43–71 s**（本机三次观察，机器负载不同差别明显）。
+七个单元共 **96 个用例**。本机 CPU、torch 2.14.1+cu130、gloo，固定
+`OMP_NUM_THREADS=1 MKL_NUM_THREADS=1` 时整套约 **45–75 s**（本机三次观察，机器负载不同差别明显）。
 分桶的具体次数依赖 PyTorch 版本；研究结果见 [通信语义研究](docs/communication-study.md)。
 无需 GPU、无需网络、无需下载模型；后端是 gloo。
 
@@ -114,7 +115,6 @@ head 的部分和合并。**LayerNorm 是复制的，不切分**。qkv 权重按
 
 完整候选清单（13 个单元、每条都带已核对的 DOI/arXiv 号）见 [docs/roadmap-v0.3.md](docs/roadmap-v0.3.md)。近期三个：
 
-- **U7 容错恢复**：分片 checkpoint 的写入/恢复字节与回滚代价（Gemini SOSP'23、Oobleck SOSP'23、ReCycle SOSP'24）。
 - **U8 环形注意力 / 序列并行**：blockwise ring attention 的数值等价与 KV 流转字节（Ring Attention arXiv 2310.01889）。
 - **U13 并行策略规划器**：用 U4–U6 的成本模型在显存/带宽预算下搜索组合（Alpa arXiv 2201.12023）。
 
