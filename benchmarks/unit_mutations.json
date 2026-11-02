@@ -1,0 +1,139 @@
+{
+  "source_unchanged": true,
+  "source_sha256": {
+    "trainerlab/zero_sharding.py": "acfee0e6e1e56a823e99ba5505949f104cd364e316bae4b2f17158bdd970ade3",
+    "trainerlab/ddp_equivalence.py": "6e47c263e60db4edd3eebcada8836747639a70560919567cd151b1ccfea63117",
+    "trainerlab/perf_model.py": "cb70c8fb35820b12cc7c98866199ce8a84770c4408f7c9dd2d6c162c3bbfd6e7",
+    "trainerlab/pipeline_schedule.py": "e3b7d846ff3b187f91dbb7cc1bf4c7e8c75d139459ce7baeb479dee853818d47",
+    "trainerlab/cost_model.py": "0e6e54b5702a8a4b0f0cd0da7fefb77a083519e16a59c14f77d9f80dd4cb9580",
+    "trainerlab/tensor_parallel.py": "fae5c4115069d691b2cd6fa2b843beba34336d1a9f2088c5aab18cc32d72fd16",
+    "trainerlab/ddp_study.py": "b0e2f0a8eb05f3182f9de0eed29dad70329005d6222dcea826af8511162613c6",
+    "trainerlab/__init__.py": "c695eff4db441c404b0fe9c8616effa341da25fec18b3f25c9fbb5c4e351170a",
+    "trainerlab/launch.py": "4e8dcee279b78bd686a306cc83a7142088422580ab7187f06686955100795e76",
+    "trainerlab/ring_allreduce.py": "fde4cc40420ff768faafc2f7a4bdeef506bf65b15b416a263988d6b35fc6947e",
+    "tests/test_ddp_equivalence.py": "be480d0b66fe8c3650aa9d3a485cf306eaf5a6fe7a4df8e785c584d8894e08cd",
+    "tests/test_study_evidence.py": "b0e911022471abaca3b5bba9263666a8d2cf5473c0201d32356dad4058dd9a0f",
+    "tests/test_perf_model.py": "02af27918307b4d52cbfde491f6afe6323d6215272af3676bf5ce95e85e77222",
+    "tests/test_zero_sharding.py": "b7a282342f9aba17371551fc253c103e14f0a08282e68974021d2ed60b1813c5",
+    "tests/test_cost_model.py": "dc3d478dec6e9ec1eeb28263d9edad578010adbb85ca23cae35282d66fa27dba",
+    "tests/test_tensor_parallel.py": "bc8f024d3262f1446fff44dd8d45da3f9bab039bd5c64b8cdcc234200ebdd7c7",
+    "tests/test_ddp_study.py": "b3af6eecee3e765a479380c569578aabf954d08814b34b856b8220cfd1361ad7",
+    "tests/test_ring_allreduce.py": "3db73316aead798bc8f9aa8c4b026ffcf37b7c5ac5a2a1141facddb6e40134b5",
+    "tests/test_ring_instrument.py": "464ca847dcf6b84be3b4754e6f718e1646a9e299fd88902c05d2ee05cecb7664",
+    "tests/test_pipeline_schedule.py": "426d984d23ec7f5b1fe594115051be2084e56a5056bc6e462a156f5998bd03c6",
+    "scripts/bench_allreduce.py": "30092920538bd92a017247863992819c45972fbd2bdcedcff8f0f736c1afe6cc",
+    "scripts/run_semantics_study.py": "50a7a29483a6ec3a85adc4ab09f7209bf39499a1b792de2b9946a9d8192bd7fa",
+    "scripts/run_perf_study.py": "29bcb51414696b58c5d8bcc91f67a116ecf83efeed8352fea1ed9e8ff8a880b5",
+    "scripts/check_study_mutations.py": "e5a366adab28cca1340cdd2ffff9f1fadf99d53b161ffa6e37b76231bdf9706f",
+    "scripts/measure_collectives.py": "85d8cf6f75140f557d143817bf922a227c3ccdb8caa40af54ffe8bc7a54d1c5b",
+    "scripts/check_unit_mutations.py": "8877319f288e26c4274ff5c97ed05fa9b2f294741995e4dab15eae4061b6d6a5"
+  },
+  "cases": [
+    {
+      "name": "positive_control",
+      "mutation": null,
+      "target": [
+        "tests/test_perf_model.py",
+        "tests/test_zero_sharding.py",
+        "tests/test_pipeline_schedule.py",
+        "tests/test_ring_instrument.py",
+        "tests/test_ddp_study.py",
+        "tests/test_cost_model.py"
+      ],
+      "exit_code": 0,
+      "expected_red": false,
+      "matched_expected": true,
+      "output": "...............................................                          [100%]\n47 passed in <elapsed>s"
+    },
+    {
+      "name": "drop_attention_term",
+      "mutation": [
+        "trainerlab/perf_model.py",
+        "return 2 * self.body_params() + 4 * self.n_layer * self.seq_len * self.d_model",
+        "return 2 * self.body_params()"
+      ],
+      "target": [
+        "tests/test_perf_model.py::test_forward_flops_match_flop_counter"
+      ],
+      "exit_code": 1,
+      "expected_red": true,
+      "matched_expected": true,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________________ test_forward_flops_match_flop_counter _____________________\n    def test_forward_flops_match_flop_counter():\n        from torch.utils.flop_counter import FlopCounterMode\n        spec = TransformerSpec(**SPEC)\n        model = TinyTransformer(SPEC['n_layer'], SPEC['d_model'], SPEC['d_ff'], SPEC['vocab']).eval()\n        idx = torch.randint(0, SPEC['vocab'], (SPEC['micro_batch'], SPEC['seq_len']))\n        with torch.no_grad(), FlopCounterMode(display=False) as counter:\n            model(idx)\n        measured = counter.get_total_flops()\n        tokens = SPEC['micro_batch'] * SPEC['seq_len']\n        analytic = tokens * spec.forward_flops_per_token()\n        # \u9010 token \u7684 matmul \u8ba1\u6570\u5e94\u5b8c\u5168\u76f8\u7b49\uff1a\u6ce8\u610f\u529b\u4e24\u9879\u7531 4\u00b7seq\u00b7d \u7ed9\u51fa\uff0c\u65e0 softmax \u8ba1\u5165\u3002\n>       assert measured == analytic\nE       assert 1179648 == 1048576\ntests/test_perf_model.py:62: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_perf_model.py::test_forward_flops_match_flop_counter - asse...\n1 failed in <elapsed>s"
+    },
+    {
+      "name": "unshard_zero3_params",
+      "mutation": [
+        "trainerlab/perf_model.py",
+        "params = dtype_bytes * per_tp / (dp if stage >= 3 else 1)",
+        "params = dtype_bytes * per_tp"
+      ],
+      "target": [
+        "tests/test_perf_model.py::test_memory_formulas_are_exact"
+      ],
+      "exit_code": 1,
+      "expected_red": true,
+      "matched_expected": true,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________________ test_memory_formulas_are_exact ________________________\n    def test_memory_formulas_are_exact():\n        spec = TransformerSpec(**SPEC)\n        n = spec.total_params()\n        plan = ParallelPlan(dp=4, tp=2, pp=1, zero_stage=3, micro_batches=1)\n        led = memory_bytes(spec, plan)\n        world = plan.dp * plan.tp\n        # ZeRO-3\uff1a\u53c2\u6570\u3001\u68af\u5ea6\u3001\u4f18\u5316\u5668\u72b6\u6001\u90fd\u88ab tp\u00b7dp \u5206\u7247\uff0812 = fp32 \u4e3b\u6743\u91cd 4 + Adam m/v 8\uff09\u3002\n>       assert led['params'] == 2 * n / plan.tp / plan.dp\nE       assert 19584.0 == (((2 * 19584) / 2) / 4)\nE        +  where 2 = ParallelPlan(dp=4, tp=2, pp=1, zero_stage=3, micro_batches=1).tp\nE        +  and   4 = ParallelPlan(dp=4, tp=2, pp=1, zero_stage=3, micro_batches=1).dp\ntests/test_perf_model.py:87: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_perf_model.py::test_memory_formulas_are_exact - assert 1958...\n1 failed in <elapsed>s"
+    },
+    {
+      "name": "ignore_pipeline_bubble",
+      "mutation": [
+        "trainerlab/perf_model.py",
+        "bubble = (plan.pp - 1) / (plan.micro_batches + plan.pp - 1) if plan.pp > 1 else 0.0",
+        "bubble = 0.0"
+      ],
+      "target": [
+        "tests/test_perf_model.py::test_bubble_factor_follows_gpipe_form"
+      ],
+      "exit_code": 1,
+      "expected_red": true,
+      "matched_expected": true,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________________ test_bubble_factor_follows_gpipe_form _____________________\n    def test_bubble_factor_follows_gpipe_form():\n        spec = TransformerSpec(**SPEC)\n        hw = HardwareSpec(peak_flops=1e12, intra_bw=1e9, inter_bw=1e8, latency=1e-5)\n        plan = ParallelPlan(dp=1, tp=1, pp=4, zero_stage=0, micro_batches=12)\n        out = step_time(spec, plan, hw)\n>       assert out['bubble_factor'] == pytest.approx((4 - 1) / (12 + 4 - 1))\nE       assert 0.0 == 0.2 \u00b1 2.0e-07\nE         \nE         comparison failed\nE         Obtained: 0.0\nE         Expected: 0.2 \u00b1 2.0e-07\ntests/test_perf_model.py:116: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_perf_model.py::test_bubble_factor_follows_gpipe_form - asse...\n1 failed in <elapsed>s"
+    },
+    {
+      "name": "forget_zero3_comm",
+      "mutation": [
+        "trainerlab/zero_sharding.py",
+        "return (3 if stage >= 3 else 2) * nbytes",
+        "return 2 * nbytes"
+      ],
+      "target": [
+        "tests/test_zero_sharding.py::test_comm_bytes_follow_client_side_accounting"
+      ],
+      "exit_code": 1,
+      "expected_red": true,
+      "matched_expected": true,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________ test_comm_bytes_follow_client_side_accounting _________________\n    def test_comm_bytes_follow_client_side_accounting():\n        numel = 8\n        params, grads = make_params(numel=numel), make_grads(numel=numel)\n        nbytes = sum(t.numel() * 4 for t in params)\n        for stage, factor in ((0, 2), (1, 2), (2, 2), (3, 3)):\n            out = zero_step(params, grads, world_size=4, stage=stage)\n>           assert out['comm_bytes'] == factor * nbytes, (stage, out['comm_bytes'])\nE           AssertionError: (3, 128)\nE           assert 128 == (3 * 64)\ntests/test_zero_sharding.py:36: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_zero_sharding.py::test_comm_bytes_follow_client_side_accounting\n1 failed in <elapsed>s"
+    },
+    {
+      "name": "skip_optimizer_sharding",
+      "mutation": [
+        "trainerlab/zero_sharding.py",
+        "state_bytes = OPTIM_BYTES_PER_PARAM * (max(sizes) if stage >= 1 else total) * 4",
+        "state_bytes = OPTIM_BYTES_PER_PARAM * total * 4"
+      ],
+      "target": [
+        "tests/test_zero_sharding.py::test_optimizer_state_bytes_are_sharded_from_stage_one"
+      ],
+      "exit_code": 1,
+      "expected_red": true,
+      "matched_expected": true,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________ test_optimizer_state_bytes_are_sharded_from_stage_one _____________\n    def test_optimizer_state_bytes_are_sharded_from_stage_one():\n        params, grads = make_params(numel=12), make_grads(numel=12)\n        total = sum(t.numel() for t in params)\n        world = 4\n        for stage in (1, 2, 3):\n            out = zero_step(params, grads, world_size=world, stage=stage)\n            # 12 \u5b57\u8282/\u53c2\u6570\uff08fp32 master + Adam m/v\uff09\uff0c\u4ece stage1 \u8d77\u53ea\u4fdd\u7559\u672c rank \u90a3\u6bb5\u3002\n>           assert out['per_rank_state_bytes'] == 12 * total * 4 // world\nE           assert 1152 == (((12 * 24) * 4) // 4)\ntests/test_zero_sharding.py:59: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_zero_sharding.py::test_optimizer_state_bytes_are_sharded_from_stage_one\n1 failed in <elapsed>s"
+    },
+    {
+      "name": "weight_grad_waits_for_downstream",
+      "mutation": [
+        "trainerlab/pipeline_schedule.py",
+        "own = finish.get(('F', stage, micro))       # W\uff1a\u53ea\u4f9d\u8d56\u672c stage \u524d\u5411",
+        "own = finish.get(('B', stage, micro))       # \u53d8\u5f02\uff1aW \u5047\u88c5\u4f9d\u8d56\u672c stage \u7684\u8f93\u5165\u68af\u5ea6"
+      ],
+      "target": [
+        "tests/test_pipeline_schedule.py::test_zero_bubble_pulls_weight_grad_ahead_of_input_grad"
+      ],
+      "exit_code": 1,
+      "expected_red": true,
+      "matched_expected": true,
+      "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________ test_zero_bubble_pulls_weight_grad_ahead_of_input_grad ____________\n    def test_zero_bubble_pulls_weight_grad_ahead_of_input_grad():\n        \"\"\"\u673a\u5236\u53ef\u89c2\u6d4b\u6027\uff1a\u53ea\u6709\u300cW \u4e0d\u7b49\u4e0b\u6e38\u300d\u7684\u7b56\u7565\u624d\u4f1a\u51fa\u73b0 W \u62a2\u5728 B \u4e4b\u524d\u3002\"\"\"\n        def pairs(policy):\n            ops = schedule(4, 8, policy=policy)\n            start = {}\n            for op in ops:\n                start.setdefault((op['stage'], op['micro']), {})[op['kind']] = op['start']\n            return [v for v in start.values() if v.get('W') is not None and v.get('B') is not None]\n        weight_first = pairs('zero_bubble')\n        serial = pairs('split_serial')\n>       assert sum(1 for v in weight_first if v['W'] < v['B']) == len(weight_first) > 0\nE       AssertionError: assert 0 == 32\nE        +  where 0 = sum(<generator object test_zero_bubble_pulls_weight_grad_ahead_of_input_grad.<locals>.<genexpr> at 0x79d2fd8de260>)\nE        +  and   32 = len([{'F': 0, 'B': 7, 'W': 8}, {'F': 1, 'B': 10, 'W': 11}, {'F': 1, 'B': 6, 'W': 7}, {'F': 2, 'B': 13, 'W': 14}, {'F': 2, 'B': 9, 'W': 10}, {'F': 2, 'B': 5, 'W': 6}, ...])\ntests/test_pipeline_schedule.py:110: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_pipeline_schedule.py::test_zero_bubble_pulls_weight_grad_ahead_of_input_grad\n1 failed in <elapsed>s"
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "torch_cross_check": {
+    "spec": {
+      "n_layer": 2,
+      "d_model": 32,
+      "d_ff": 64,
+      "n_head": 4,
+      "vocab": 100,
+      "seq_len": 16,
+      "micro_batch": 2
+    },
+    "params": {
+      "analytic": 19584,
+      "measured": 19584,
+      "equal": true
+    },
+    "forward_flops": {
+      "analytic": 1179648,
+      "measured": 1179648,
+      "equal": true
+    },
+    "train_flops_ratio": 3.0
+  },
+  "bubble_grid": [
+    {
+      "stages": 2,
+      "micro_batches": 4,
+      "analytic_bubble": 0.2,
+      "trace_bubble": 0.19999999999999996,
+      "makespan_units": 15,
+      "abs_diff": 5.551115123125783e-17
+    },
+    {
+      "stages": 2,
+      "micro_batches": 8,
+      "analytic_bubble": 0.1111111111111111,
+      "trace_bubble": 0.11111111111111116,
+      "makespan_units": 27,
+      "abs_diff": 5.551115123125783e-17
+    },
+    {
+      "stages": 2,
+      "micro_batches": 16,
+      "analytic_bubble": 0.058823529411764705,
+      "trace_bubble": 0.05882352941176472,
+      "makespan_units": 51,
+      "abs_diff": 1.3877787807814457e-17
+    },
+    {
+      "stages": 2,
+      "micro_batches": 32,
+      "analytic_bubble": 0.030303030303030304,
+      "trace_bubble": 0.030303030303030276,
+      "makespan_units": 99,
+      "abs_diff": 2.7755575615628914e-17
+    },
+    {
+      "stages": 4,
+      "micro_batches": 4,
+      "analytic_bubble": 0.42857142857142855,
+      "trace_bubble": 0.4285714285714286,
+      "makespan_units": 21,
+      "abs_diff": 5.551115123125783e-17
+    },
+    {
+      "stages": 4,
+      "micro_batches": 8,
+      "analytic_bubble": 0.2727272727272727,
+      "trace_bubble": 0.2727272727272727,
+      "makespan_units": 33,
+      "abs_diff": 0.0
+    },
+    {
+      "stages": 4,
+      "micro_batches": 16,
+      "analytic_bubble": 0.15789473684210525,
+      "trace_bubble": 0.1578947368421053,
+      "makespan_units": 57,
+      "abs_diff": 5.551115123125783e-17
+    },
+    {
+      "stages": 4,
+      "micro_batches": 32,
+      "analytic_bubble": 0.08571428571428572,
+      "trace_bubble": 0.08571428571428574,
+      "makespan_units": 105,
+      "abs_diff": 2.7755575615628914e-17
+    },
+    {
+      "stages": 8,
+      "micro_batches": 4,
+      "analytic_bubble": 0.6363636363636364,
+      "trace_bubble": 0.6363636363636364,
+      "makespan_units": 33,
+      "abs_diff": 0.0
+    },
+    {
+      "stages": 8,
+      "micro_batches": 8,
+      "analytic_bubble": 0.4666666666666667,
+      "trace_bubble": 0.4666666666666667,
+      "makespan_units": 45,
+      "abs_diff": 0.0
+    },
+    {
+      "stages": 8,
+      "micro_batches": 16,
+      "analytic_bubble": 0.30434782608695654,
+      "trace_bubble": 0.30434782608695654,
+      "makespan_units": 69,
+      "abs_diff": 0.0
+    },
+    {
+      "stages": 8,
+      "micro_batches": 32,
+      "analytic_bubble": 0.1794871794871795,
+      "trace_bubble": 0.17948717948717952,
+      "makespan_units": 117,
+      "abs_diff": 2.7755575615628914e-17
+    }
+  ],
+  "zero_ledger": {
+    "params": 5164236800,
+    "world_size": 8,
+    "rows": [
+      {
+        "stage": 0,
+        "params": 10328473600.0,
+        "grads": 10328473600.0,
+        "optimizer": 61970841600.0,
+        "total_gb": 76.953125
+      },
+      {
+        "stage": 1,
+        "params": 10328473600.0,
+        "grads": 10328473600.0,
+        "optimizer": 7746355200.0,
+        "total_gb": 26.45263671875
+      },
+      {
+        "stage": 2,
+        "params": 10328473600.0,
+        "grads": 1291059200.0,
+        "optimizer": 7746355200.0,
+        "total_gb": 18.035888671875
+      },
+      {
+        "stage": 3,
+        "params": 1291059200.0,
+        "grads": 1291059200.0,
+        "optimizer": 7746355200.0,
+        "total_gb": 9.619140625
+      }
+    ]
+  },
+  "step_table": {
+    "spec": {
+      "n_layer": 32,
+      "d_model": 4096,
+      "d_ff": 14336,
+      "n_head": 32,
+      "vocab": 128256,
+      "seq_len": 8192,
+      "micro_batch": 1
+    },
+    "hardware": {
+      "peak_flops": 312000000000000.0,
+      "intra_bw": 200000000000.0,
+      "inter_bw": 25000000000.0,
+      "latency": 1e-05,
+      "mfu": 0.45
+    },
+    "rows": [
+      {
+        "name": "dp8_zero0",
+        "plan": {
+          "dp": 8,
+          "tp": 1,
+          "pp": 1,
+          "zero_stage": 0,
+          "micro_batches": 8
+        },
+        "tokens": 524288,
+        "flops": 25332747903959040,
+        "compute_s": 22.554084672328205,
+        "dp_comm_s": 1.8007966502400001,
+        "tp_comm_s": 0.0,
+        "bubble_factor": 0.0,
+        "total_s": 24.354881322568204,
+        "tokens_per_s": 21527.019288497777,
+        "mfu_effective": 0.41672706050687713,
+        "static_mem_gb": 127.828125
+      },
+      {
+        "name": "dp8_zero1",
+        "plan": {
+          "dp": 8,
+          "tp": 1,
+          "pp": 1,
+          "zero_stage": 1,
+          "micro_batches": 8
+        },
+        "tokens": 524288,
+        "flops": 25332747903959040,
+        "compute_s": 22.554084672328205,
+        "dp_comm_s": 1.8007966502400001,
+        "tp_comm_s": 0.0,
+        "bubble_factor": 0.0,
+        "total_s": 24.354881322568204,
+        "tokens_per_s": 21527.019288497777,
+        "mfu_effective": 0.41672706050687713,
+        "static_mem_gb": 64.94091796875
+      },
+      {
+        "name": "dp8_zero3",
+        "plan": {
+          "dp": 8,
+          "tp": 1,
+          "pp": 1,
+          "zero_stage": 3,
+          "micro_batches": 8
+        },
+        "tokens": 524288,
+        "flops": 25332747903959040,
+        "compute_s": 22.554084672328205,
+        "dp_comm_s": 2.70112497536,
+        "tp_comm_s": 0.0,
+        "bubble_factor": 0.0,
+        "total_s": 25.255209647688204,
+        "tokens_per_s": 20759.598012206243,
+        "mfu_effective": 0.40187106914302473,
+        "static_mem_gb": 43.978515625
+      },
+      {
+        "name": "tp8_zero1",
+        "plan": {
+          "dp": 1,
+          "tp": 8,
+          "pp": 1,
+          "zero_stage": 1,
+          "micro_batches": 8
+        },
+        "tokens": 65536,
+        "flops": 3166593487994880,
+        "compute_s": 2.8192605840410256,
+        "dp_comm_s": 0.0,
+        "tp_comm_s": 0.30078771072,
+        "bubble_factor": 0.0,
+        "total_s": 3.1200482947610255,
+        "tokens_per_s": 21004.803069889535,
+        "mfu_effective": 0.40661782862423057,
+        "static_mem_gb": 15.978515625
+      },
+      {
+        "name": "dp2_pp4_zero1",
+        "plan": {
+          "dp": 2,
+          "tp": 1,
+          "pp": 4,
+          "zero_stage": 1,
+          "micro_batches": 8
+        },
+        "tokens": 131072,
+        "flops": 6333186975989760,
+        "compute_s": 5.638521168082051,
+        "dp_comm_s": 1.0289666572799998,
+        "tp_comm_s": 0.0,
+        "bubble_factor": 0.2727272727272727,
+        "total_s": 9.16779575987282,
+        "tokens_per_s": 14297.002620160714,
+        "mfu_effective": 0.27676603974346414,
+        "static_mem_gb": 91.892578125
+      },
+      {
+        "name": "dp2_tp2_pp2_zero1",
+        "plan": {
+          "dp": 2,
+          "tp": 2,
+          "pp": 2,
+          "zero_stage": 1,
+          "micro_batches": 8
+        },
+        "tokens": 131072,
+        "flops": 6333186975989760,
+        "compute_s": 5.638521168082051,
+        "dp_comm_s": 0.51449332864,
+        "tp_comm_s": 0.17181869183999998,
+        "bubble_factor": 0.1111111111111111,
+        "total_s": 7.115437337132308,
+        "tokens_per_s": 18420.793240071616,
+        "mfu_effective": 0.3565957235538708,
+        "static_mem_gb": 45.9462890625
+      }
+    ]
+  },
+  "ring_calibration": {
+    "alpha_s": 0.0004084047028262628,
+    "beta_s_per_byte": 2.4875645926843355e-09,
+    "r2": 0.9905949860146996,
+    "n_points": 6,
+    "physical_valid": true,
+    "source": "/home/liuzewen/F:\\deepseek/trainerlab/benchmarks/study_timing.json"
+  }
+}

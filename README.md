@@ -14,6 +14,11 @@
 | U2 DDP 等价性 | DDP 到底做了什么？手动同步能不能复现它？ | `trainerlab/ddp_equivalence.py` | 手动 `allreduce(SUM)/N` vs `DistributedDataParallel` vs **单进程全局 batch**（含独立优化的参数/momentum 轨迹）逐步对比 |
 | U3 张量并行 MiniGPT | 行/列切分后前向为什么还等价？梯度靠谁补齐？ | `trainerlab/tensor_parallel.py` | 2 进程切分模型 vs 单设备参考：输出、12 个权重梯度、输入梯度逐项对比，外加关通信反证 |
 | 通信语义研究（v0.2） | 默认 DDP 首轮与稳态各发几次？不等分片偏差多大？仿射模型能外推吗？ | [docs/communication-study.md](docs/communication-study.md) | profiler 事件计数、comm-hook 桶字节、逐坐标偏差公式、12 轮随机顺序配对符号检验与留出拟合，5 个变异反证 |
+| U4 性能建模 | 一 step 要多少 FLOPs、多少显存、多久？ | `trainerlab/perf_model.py` | 参数量与前向 FLOPs 对真实 torch 模型和 `FlopCounterMode` **逐值相等**（19,584 / 1,179,648） |
+| U5 ZeRO 分片账本 | stage 1/2/3 省多少显存、多搬多少字节？还是同一个数学吗？ | `trainerlab/zero_sharding.py` | 三级分片的更新结果与单进程 Adam 逐元素相等；字节计数与推导式相等 |
+| U6 流水线调度 | 气泡到底有多少？换调度能拿回多少？ | `trainerlab/pipeline_schedule.py` | 调度轨迹 vs 解析式 `(P-1)/(M+P-1)`，12 组配置差 ≤5.6e-17；GPipe P=2,M=2 另有手推锚点 |
+
+U4–U6 的数字与限制见 [性能账本](docs/performance-model.md)；候选演进方向（含已核对文献）见 [v0.3 路线](docs/roadmap-v0.3.md)。
 
 ## 快速开始
 
@@ -26,8 +31,8 @@ pip install -r requirements.txt
 python3 -m pytest
 ```
 
-原有三单元加通信机制研究共 **51 个用例**。本机 CPU、torch 2.14.1+cu130、gloo，固定
-`OMP_NUM_THREADS=1 MKL_NUM_THREADS=1` 时整套约 **40–65 s**（本地多次观察，未作为证据落盘，机器负载不同差别明显）。
+六个单元共 **88 个用例**。本机 CPU、torch 2.14.1+cu130、gloo，固定
+`OMP_NUM_THREADS=1 MKL_NUM_THREADS=1` 时整套约 **43–71 s**（本机三次观察，机器负载不同差别明显）。
 分桶的具体次数依赖 PyTorch 版本；研究结果见 [通信语义研究](docs/communication-study.md)。
 无需 GPU、无需网络、无需下载模型；后端是 gloo。
 
@@ -107,19 +112,22 @@ head 的部分和合并。**LayerNorm 是复制的，不切分**。qkv 权重按
 
 ## Roadmap（未实现，勿当作已支持）
 
-- **B 性能建模**：给定并行策略（TP/PP/DP/EP）与硬件参数，静态估算显存、通信量、MFU，
-  对标 SimuMax / LLM-Viewer 的思路（纯解析，不跑真实训练）。
-- **C 通信库模拟**：模拟 NCCL/nvshmem/DeepEP 级别的集合通信行为（分块流水、拓扑感知、
-  带宽模型），对标 ASTRA-sim 的可插拔网络后端。
-- **D 训练容错**：checkpoint 分片与恢复（对标 torchsnapshot / nvidia-resiliency-ext 的
-  快照与故障恢复语义），在 CPU 上验证"崩溃-恢复后训练轨迹一致"。
+完整候选清单（13 个单元、每条都带已核对的 DOI/arXiv 号）见 [docs/roadmap-v0.3.md](docs/roadmap-v0.3.md)。近期三个：
+
+- **U7 容错恢复**：分片 checkpoint 的写入/恢复字节与回滚代价（Gemini SOSP'23、Oobleck SOSP'23、ReCycle SOSP'24）。
+- **U8 环形注意力 / 序列并行**：blockwise ring attention 的数值等价与 KV 流转字节（Ring Attention arXiv 2310.01889）。
+- **U13 并行策略规划器**：用 U4–U6 的成本模型在显存/带宽预算下搜索组合（Alpa arXiv 2201.12023）。
+
+v0.2 时代的 B/C/D 三项中，B（性能建模）已由 U4–U6 落地；C（通信库模拟）与 D（容错）分别对应 U11 与 U7。
 
 ## 边界声明
 
 - 所有单元在 **CPU + gloo** 上验证；GPU/NCCL 上的行为与性能**未在本仓验证**，不要据此推断。
 - 基准耗时来自单机 loopback（共享内存/TCP 环回），**不代表真实集群互连**，且噪声很大。
-- 只覆盖 dense 全参数训练的两三种并行语义；不覆盖 fp16/bf16、序列并行、流水线并行、
-  通信与计算重叠、梯度累积、多机。
+- 只覆盖 dense 全参数训练的主要并行语义；流水线只到**调度模型**层面（单位时间的 op 排程），
+  没有真实的前向/反向执行；不覆盖 fp16/bf16 数值、序列并行、通信与计算重叠、梯度累积、多机。
+- U4 的 step 时间是**解析模型 + 声明的硬件参数**，不是 benchmark；U6 的调度器是简化模型，
+  不复现 Zero Bubble 论文的最优调度（实测反例见性能账本文档）。
 - 仓库不是任何上游框架的分支或复刻；算法描述参考公开文献与 PyTorch 文档。
 
 ## 许可
