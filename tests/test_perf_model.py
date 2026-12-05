@@ -126,3 +126,49 @@ def test_ring_calibration_reads_committed_evidence():
     assert 0 < fit['alpha_s'] < 0.01          # 亚毫秒级截距
     assert 1e-9 < fit['beta_s_per_byte'] < 1e-8
     assert fit['r2'] > 0.99
+
+
+def test_pipeline_parallelism_divides_per_rank_memory():
+    """PP 把层切给 pp 个 rank：每 rank 显存必须按 pp 缩小。
+
+    旧实现里 params/grads/optimizer/activations 完全不除 pp，于是 dp2_pp4 与
+    dp2_tp2_pp2 的静态显存被报成 91.89 / 45.95 GB（真值都是 22.97 GB），
+    比 pp=1 还大——流水线明明切走了层，账本却一分不省。
+    """
+    spec = TransformerSpec(**SPEC)
+    base = memory_bytes(spec, ParallelPlan(dp=2, tp=1, pp=1, zero_stage=1))
+    for pp in (2, 4, 8):
+        got = memory_bytes(spec, ParallelPlan(dp=2, tp=1, pp=pp, zero_stage=1))
+        for key in base:
+            assert got[key] == pytest.approx(base[key] / pp, rel=1e-12), (key, pp)
+
+
+def test_invalid_parallel_plan_is_refused_not_silently_nonsense():
+    """非法并行度必须报错：旧实现在 dp=-1 时返回 tokens=-1024 且 mfu 仍是 0.450（看着完全正常）。"""
+    spec, hw = TransformerSpec(**SPEC), HardwareSpec(peak_flops=1e12, intra_bw=1e9,
+                                                     inter_bw=1e8, latency=1e-5)
+    for kw in (dict(dp=0), dict(tp=0), dict(pp=0), dict(dp=-1), dict(tp=-2),
+               dict(micro_batches=0), dict(micro_batches=-3), dict(zero_stage=4)):
+        with pytest.raises(ValueError):
+            step_time(spec, ParallelPlan(**kw), hw)
+        with pytest.raises(ValueError):
+            memory_bytes(spec, ParallelPlan(**kw))
+
+
+def test_ring_affine_cannot_extrapolate_to_large_sizes():
+    """把「主题大尺寸外推不可信」从文档文字钉成回归门：留出 R² 必须为负。
+
+    依据是 benchmarks/study_timing.json 里 12 轮 × 6 尺寸的实测中位数：
+    用最小的 4 档拟合、后 2 档留出，显式环的留出 R² = −0.836（不如直接用均值）。
+    """
+    import json
+    from pathlib import Path
+    from trainerlab.cost_model import evaluate, fit_affine
+    root = Path(__file__).resolve().parents[1]
+    data = json.loads((root / 'benchmarks/study_timing.json').read_text())
+    pts = [(r['nbytes'], r['median_s']) for r in data['analysis']['summaries'] if r['method'] == 'ring']
+    pts.sort()
+    fit = fit_affine(pts[:4])
+    err = evaluate(fit, pts[4:])
+    assert err['r2'] < 0, f'外推 R² 竟然转正了：{err["r2"]}'
+    assert err['mape'] > 0.4

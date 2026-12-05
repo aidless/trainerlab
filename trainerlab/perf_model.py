@@ -63,6 +63,22 @@ class ParallelPlan:
         return self.dp * self.tp * self.pp
 
 
+def _validate_plan(plan: 'ParallelPlan') -> None:
+    """并行度必须都是正整数、micro_batches 至少 1、zero_stage 在 0..3。
+
+    不校验的后果实测过：dp=-1 会返回 tokens=-1024 而 mfu 仍显示 0.450（看起来完全正常），
+    micro_batches=-3 会给出气泡 −0.5 与负吞吐，dp=0 抛裸 ZeroDivisionError。
+    """
+    for name in ('dp', 'tp', 'pp'):
+        value = getattr(plan, name)
+        if not isinstance(value, int) or value < 1:
+            raise ValueError(f'{name} must be a positive int (got {value!r})')
+    if not isinstance(plan.micro_batches, int) or plan.micro_batches < 1:
+        raise ValueError(f'micro_batches must be a positive int (got {plan.micro_batches!r})')
+    if plan.zero_stage not in (0, 1, 2, 3):
+        raise ValueError(f'zero_stage must be 0..3 (got {plan.zero_stage!r})')
+
+
 def ring_allreduce_seconds(nbytes: float, world_size: int, hw: HardwareSpec,
                            bandwidth: str = 'inter') -> float:
     """环式 allreduce 的 α-β 时间（2(N-1) 步，每步搬 n/N 字节）。"""
@@ -75,16 +91,18 @@ def ring_allreduce_seconds(nbytes: float, world_size: int, hw: HardwareSpec,
 
 def memory_bytes(spec: TransformerSpec, plan: ParallelPlan,
                  dtype_bytes: int = PARAM_BYTES_DEFAULT) -> dict:
-    """每 rank 的显存账本（字节）。分片按 ZeRO 语义：stage1 分优化器，stage2 再分梯度，stage3 再分参数。"""
+    """每 rank 的显存账本（字节）。分片按 ZeRO 语义：stage1 分优化器，stage2 再分梯度，stage3 再分参数；
+    张量并行把每层权重按 tp 切开，流水线并行把层按 pp 切开（两者都只留 1/(tp·pp) 的层）。"""
+    _validate_plan(plan)
     n = spec.total_params()
-    tp, dp, stage = plan.tp, plan.dp, plan.zero_stage
-    per_tp = n / tp                       # 张量并行把每层权重切开
-    params = dtype_bytes * per_tp / (dp if stage >= 3 else 1)
-    grads = dtype_bytes * per_tp / (dp if stage >= 2 else 1)
-    optimizer = OPTIM_BYTES_PER_PARAM * per_tp / (dp if stage >= 1 else 1)
-    # 激活：每层 2 份 d×seq 的中间量（注意力输出与 MLP 中间），按 micro-batch 计。
+    tp, dp, pp, stage = plan.tp, plan.dp, plan.pp, plan.zero_stage
+    per_rank_params = n / (tp * pp)       # TP 切每层宽度，PP 切层数
+    params = dtype_bytes * per_rank_params / (dp if stage >= 3 else 1)
+    grads = dtype_bytes * per_rank_params / (dp if stage >= 2 else 1)
+    optimizer = OPTIM_BYTES_PER_PARAM * per_rank_params / (dp if stage >= 1 else 1)
+    # 激活：每层 2 份 d×seq 的中间量（注意力输出与 MLP 中间），按 micro-batch 计，同样只留 1/pp 的层。
     activations = dtype_bytes * plan.micro_batches * spec.micro_batch * spec.seq_len \
-        * spec.d_model * spec.n_layer * 2 / tp
+        * spec.d_model * spec.n_layer * 2 / (tp * pp)
     return {'params': params, 'grads': grads, 'optimizer': optimizer,
             'activations': activations}
 
@@ -92,6 +110,7 @@ def memory_bytes(spec: TransformerSpec, plan: ParallelPlan,
 def step_time(spec: TransformerSpec, plan: ParallelPlan, hw: HardwareSpec,
               param_bytes: int = PARAM_BYTES_DEFAULT) -> dict:
     """一 step 的墙钟分解：算力 + DP 通信 + TP 通信，再按气泡系数放大。"""
+    _validate_plan(plan)
     tokens = spec.step_tokens(plan)
     flops = spec.train_flops_per_token() * tokens
     world = plan.world_size
@@ -131,25 +150,19 @@ def calibrate_ring(study_json: Path | str) -> dict:
     """从 v0.2 的计时证据里拟合本机 loopback 的 α（延迟）与 β（每字节）。
 
     只作本机参考：该拟合的外推有效性在 v0.2 已实测为负 R²，不能当真实集群带宽。
+    OLS 复用 `cost_model.fit_affine` / `evaluate`（本函数原来内联了一份逐位相同的实现）。
     """
+    from .cost_model import evaluate, fit_affine
     import json
+
     path = Path(study_json)
     if not path.exists():
         raise FileNotFoundError(path)
     data = json.loads(path.read_text())
     points = [(row['nbytes'], row['median_s']) for row in data['analysis']['summaries']
               if row['method'] == 'ring']
-    xs = [nbytes for nbytes, _ in points]
-    ys = [median_s for _, median_s in points]
-    n = len(xs)
-    mean_x, mean_y = sum(xs) / n, sum(ys) / n
-    sxx = sum((x - mean_x) ** 2 for x in xs)
-    sxy = sum((x - mean_x) * (y - mean_y) for x, y in zip(xs, ys))
-    beta = sxy / sxx
-    alpha = mean_y - beta * mean_x
-    ss_tot = sum((y - mean_y) ** 2 for y in ys)
-    ss_res = sum((y - (alpha + beta * x)) ** 2 for x, y in zip(xs, ys))
-    r2 = 1 - ss_res / ss_tot if ss_tot > 0 else None
-    return {'alpha_s': alpha, 'beta_s_per_byte': beta, 'r2': r2,
-            'n_points': n, 'physical_valid': alpha >= 0 and beta > 0,
-            'source': str(path)}
+    fit = fit_affine(points)
+    errors = evaluate(fit, points)
+    return {'alpha_s': fit['intercept_s'], 'beta_s_per_byte': fit['slope_s_per_byte'],
+            'r2': errors['r2'], 'n_points': len(points),
+            'physical_valid': fit['physical_valid'], 'source': str(path)}
