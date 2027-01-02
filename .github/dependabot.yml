@@ -1,10 +1,23 @@
 version: 2
 updates:
   - package-ecosystem: "github-actions"
+    groups:
+      codeql-suite:
+        applies-to: version-updates
+        patterns: ["github/codeql-action", "github/codeql-action/*"]
+      github-actions-routine:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
     directory: "/"
     schedule:
       interval: "weekly"
   - package-ecosystem: "pip"
+    groups:
+      pip-routine:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
     directory: "/"
     schedule:
       interval: "weekly"
